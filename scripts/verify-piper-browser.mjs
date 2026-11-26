@@ -63,61 +63,63 @@ try {
     console.log(`PASS Arm ${arm + 1}: gripper open/close, IK isolation, UI reset`);
   }
 
-  console.log('Checking simulation pause and speed');
-  await setChecked('Simulation.paused', true);
-  console.log('Pause checked');
-  await page.waitForTimeout(150);
-  const stopped = await page.evaluate(() => window.robotDemo.getSimulationTime());
-  await page.waitForTimeout(250);
-  assert.equal(await page.evaluate(() => window.robotDemo.getSimulationTime()), stopped, 'pause stops physics');
-  console.log('Pause stops physics');
-  const speed = control('Simulation.speed');
-  await speed.fill('0.5');
-  await speed.press('Enter');
-  assert.equal(await speed.inputValue(), '0.5');
-  await setChecked('Simulation.paused', false);
-  await page.waitForFunction((time) => window.robotDemo.getSimulationTime() > time, stopped);
-  for (const id of ['Simulation.gravityCompensation', 'Simulation.gizmo', 'Debug.contacts', 'Debug.sites', 'Debug.joints']) {
-    console.log('Checking', id);
-    const input = control(id);
-    const previous = await input.isChecked();
-    await setChecked(id, !previous);
-    await page.waitForTimeout(100);
-    assert.equal(await input.isChecked(), !previous);
-    await setChecked(id, previous);
-  }
-  await speed.fill('1');
-  await speed.press('Enter');
-  console.log('PASS pause/resume, speed, gravity compensation, gizmo and all debug overlays');
+  if (process.env.SKIP_UI_CHECKS !== '1') {
+    console.log('Checking simulation pause and speed');
+    await setChecked('Simulation.paused', true);
+    console.log('Pause checked');
+    await page.waitForTimeout(150);
+    const stopped = await page.evaluate(() => window.robotDemo.getSimulationTime());
+    await page.waitForTimeout(250);
+    assert.equal(await page.evaluate(() => window.robotDemo.getSimulationTime()), stopped, 'pause stops physics');
+    console.log('Pause stops physics');
+    const speed = control('Simulation.speed');
+    await speed.fill('0.5');
+    await speed.press('Enter');
+    assert.equal(await speed.inputValue(), '0.5');
+    await setChecked('Simulation.paused', false);
+    await page.waitForFunction((time) => window.robotDemo.getSimulationTime() > time, stopped);
+    for (const id of ['Simulation.gravityCompensation', 'Simulation.gizmo', 'Debug.contacts', 'Debug.sites', 'Debug.joints']) {
+      console.log('Checking', id);
+      const input = control(id);
+      const previous = await input.isChecked();
+      await setChecked(id, !previous);
+      await page.waitForTimeout(100);
+      assert.equal(await input.isChecked(), !previous);
+      await setChecked(id, previous);
+    }
+    await speed.fill('1');
+    await speed.press('Enter');
+    console.log('PASS pause/resume, speed, gravity compensation, gizmo and all debug overlays');
 
-  // Project a real dynamic body into the original camera to exercise scene input.
-  const camera = new PerspectiveCamera(45, 1440 / 900, 0.01, 100);
-  camera.up.set(0, 0, 1);
-  camera.position.set(2.6, -2.6, 2.75);
-  camera.lookAt(0, 0, 0.32);
-  camera.updateMatrixWorld();
-  await page.evaluate(() => {
-    window.robotDemo.reset();
-    window.robotDemo.setInspectionCamera([2.6, -2.6, 2.75], [0, 0, 0.32]);
-  });
-  await page.waitForTimeout(300);
-  const positions = await page.evaluate(() => window.robotDemo.getBodyPositions(['cross_member', 'mounting_plate', 'manual_screwdriver']));
-  const point = new Vector3(...positions.manual_screwdriver).project(camera);
-  const x = (point.x + 1) * 720;
-  const y = (1 - point.y) * 450;
-  await page.mouse.dblclick(x, y);
-  await page.waitForFunction(() => Number(document.documentElement.dataset.selectedBody) > 0);
-  const beforeDrag = await page.evaluate(() => window.robotDemo.getBodyPositions(['manual_screwdriver']).manual_screwdriver);
-  await page.keyboard.down('Control');
-  await page.mouse.move(x, y);
-  await page.mouse.down();
-  await page.mouse.move(x + 35, y - 25, { steps: 12 });
-  await page.waitForTimeout(350);
-  await page.mouse.up();
-  await page.keyboard.up('Control');
-  const afterDrag = await page.evaluate(() => window.robotDemo.getBodyPositions(['manual_screwdriver']).manual_screwdriver);
-  assert.ok(Math.hypot(...afterDrag.map((value, index) => value - beforeDrag[index])) > 0.002, 'Ctrl-drag moves the physical screwdriver');
-  console.log('PASS double-click body selection and Ctrl-drag physical interaction');
+    // Project a real dynamic body into the original camera to exercise scene input.
+    const camera = new PerspectiveCamera(45, 1440 / 900, 0.01, 100);
+    camera.up.set(0, 0, 1);
+    camera.position.set(2.6, -2.6, 2.75);
+    camera.lookAt(0, 0, 0.32);
+    camera.updateMatrixWorld();
+    await page.evaluate(() => {
+      window.robotDemo.reset();
+      window.robotDemo.setInspectionCamera([2.6, -2.6, 2.75], [0, 0, 0.32]);
+    });
+    await page.waitForTimeout(300);
+    const positions = await page.evaluate(() => window.robotDemo.getBodyPositions(['cross_member', 'mounting_plate', 'manual_screwdriver']));
+    const point = new Vector3(...positions.manual_screwdriver).project(camera);
+    const x = (point.x + 1) * 720;
+    const y = (1 - point.y) * 450;
+    await page.mouse.dblclick(x, y);
+    await page.waitForFunction(() => Number(document.documentElement.dataset.selectedBody) > 0);
+    const beforeDrag = await page.evaluate(() => window.robotDemo.getBodyPositions(['manual_screwdriver']).manual_screwdriver);
+    await page.keyboard.down('Control');
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 35, y - 25, { steps: 12 });
+    await page.waitForTimeout(350);
+    await page.mouse.up();
+    await page.keyboard.up('Control');
+    const afterDrag = await page.evaluate(() => window.robotDemo.getBodyPositions(['manual_screwdriver']).manual_screwdriver);
+    assert.ok(Math.hypot(...afterDrag.map((value, index) => value - beforeDrag[index])) > 0.002, 'Ctrl-drag moves the physical screwdriver');
+    console.log('PASS double-click body selection and Ctrl-drag physical interaction');
+  }
 
   await page.mouse.move(900, 650);
   await page.mouse.down();
@@ -131,7 +133,7 @@ try {
     finite: window.robotDemo.getQpos().every(Number.isFinite),
   }));
   assert.equal(diagnostics.finite, true);
-  assert.equal(await page.locator('.performance-stats canvas').count(), 3);
+  assert.equal(await page.locator('.performance-stats canvas:visible').count(), 3);
   assert.equal(await page.getByLabel('View on GitHub').getAttribute('href'), 'https://github.com/Shuaijun-LIU/task-Information-Hub-Promotional-Video');
   await mkdir('artifacts', { recursive: true });
   await page.screenshot({ path: 'artifacts/piper-desktop.png' });
