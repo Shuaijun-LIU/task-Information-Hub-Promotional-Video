@@ -1,0 +1,28 @@
+<mujoco model="piper green corner table">
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10"/>
+  <visual><headlight diffuse=".7 .7 .7" ambient=".3 .3 .3" specular=".15 .15 .15"/></visual>
+  <asset>
+    <model name="piper_model" file="piper.xml"/>
+    <material name="table_green" rgba=".012 .08 .055 1" specular=".25" shininess=".15"/>
+    <material name="table_frame_green" rgba=".012 .063 .045 1" specular=".2" shininess=".12"/>
+  </asset>
+  <worldbody>
+    <light pos="0 -2 4" dir="0 .4 -1" directional="true"/>
+    <body name="green_table">
+      <geom name="table_top" type="box" pos="0 0 .75" size=".8 .8 .03" material="table_green"/>
+      <geom name="table_leg_sw" type="box" pos="-.70 -.70 .36" size=".035 .035 .36" material="table_frame_green"/>
+      <geom name="table_leg_se" type="box" pos=".70 -.70 .36" size=".035 .035 .36" material="table_frame_green"/>
+      <geom name="table_leg_ne" type="box" pos=".70 .70 .36" size=".035 .035 .36" material="table_frame_green"/>
+      <geom name="table_leg_nw" type="box" pos="-.70 .70 .36" size=".035 .035 .36" material="table_frame_green"/>
+      <geom name="table_apron_south" type="box" pos="0 -.70 .68" size=".70 .025 .04" material="table_frame_green"/>
+      <geom name="table_apron_north" type="box" pos="0 .70 .68" size=".70 .025 .04" material="table_frame_green"/>
+      <geom name="table_apron_west" type="box" pos="-.70 0 .68" size=".025 .70 .04" material="table_frame_green"/>
+      <geom name="table_apron_east" type="box" pos=".70 0 .68" size=".025 .70 .04" material="table_frame_green"/>
+    </body>
+    <frame pos="-0.65 -0.65 .78" euler="0 0 45"><attach model="piper_model" body="base_link" prefix="r0_"/></frame>
+    <frame pos="0.65 -0.65 .78" euler="0 0 135"><attach model="piper_model" body="base_link" prefix="r1_"/></frame>
+    <frame pos="0.65 0.65 .78" euler="0 0 225"><attach model="piper_model" body="base_link" prefix="r2_"/></frame>
+    <frame pos="-0.65 0.65 .78" euler="0 0 315"><attach model="piper_model" body="base_link" prefix="r3_"/></frame>
+  </worldbody>
+</mujoco>
