@@ -3,18 +3,20 @@
 export const PIPER_TABLE_HOME = [0, 0, 0, 0, 0, 0, 0];
 export const PIPER_TABLE_LAYOUT = {
   instanceCount: 4,
-  workSurfaceHeight: 0.78,
-  tableWidth: 1.6,
+  floorHeight: 0.112,
+  tableHeight: 0.78,
+  workSurfaceHeight: 0.892,
+  tableWidth: 1.2,
   mounts: [
-    { position: [-0.65, -0.65, 0.78], yaw: 45 },
-    { position: [0.65, -0.65, 0.78], yaw: 135 },
-    { position: [0.65, 0.65, 0.78], yaw: 225 },
-    { position: [-0.65, 0.65, 0.78], yaw: 315 },
+    { position: [-0.43, -0.43, 0.892], yaw: 45 },
+    { position: [0.43, -0.43, 0.892], yaw: 135 },
+    { position: [0.43, 0.43, 0.892], yaw: 225 },
+    { position: [-0.43, 0.43, 0.892], yaw: 315 },
   ],
   primaryTcpSite: 'r0_tcp',
   homeJoints: Array.from({ length: 4 }, () => [...PIPER_TABLE_HOME]).flat(),
   xmlPatches: [],
   sceneObjects: [],
-  camera: { position: [1.21, -3.2, 2.5], fov: 45 },
-  orbitTarget: [0.21, 0.06, 0.74],
+  camera: { position: [1.1, -3.3, 2.6], fov: 45 },
+  orbitTarget: [0.16, 0.06, 0.58],
 };

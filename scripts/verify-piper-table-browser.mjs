@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdir, readFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
+import { PIPER_TABLE_LAYOUT } from '../src/piperTableLayout.js';
 
 const url = process.env.SCENE_URL ?? 'http://127.0.0.1:4176/task-Information-Hub-Promotional-Video/scene2/';
 const reference = JSON.parse(await readFile(new URL('../test/fixtures/piper-official-kinematics.json', import.meta.url)));
@@ -28,7 +29,8 @@ try {
   const state = await page.evaluate(() => ({ ...document.documentElement.dataset }));
   assert.equal(state.sceneKey, 'piperTable');
   assert.equal(state.sceneInstances, '4');
-  assert.equal(state.sceneBodies, '38');
+  assert.equal(state.sceneBodies, '40');
+  await page.waitForFunction(() => document.documentElement.dataset.presentationStatus === 'ready');
   assert.deepEqual(await getCtrl(), zero, 'all four arms start at the official folded zero with closed grippers');
   const names = Array.from({ length: 4 }, (_, arm) => reference.joints.map(({ name }) => `r${arm}_${name}`)).flat();
   const settings = await page.evaluate((joints) => window.robotDemo.getJointSettings(joints), names);
@@ -75,7 +77,7 @@ try {
   await page.evaluate(() => window.robotDemo.reset());
   assert.ok(await page.evaluate(() => window.robotDemo.getQpos().every(Number.isFinite)));
   const mounts = await page.evaluate(() => window.robotDemo.getBodyPositions(['r0_base_link', 'r1_base_link', 'r2_base_link', 'r3_base_link']));
-  assert.deepEqual(Object.values(mounts), [[-0.65, -0.65, 0.78], [0.65, -0.65, 0.78], [0.65, 0.65, 0.78], [-0.65, 0.65, 0.78]]);
+  assert.deepEqual(Object.values(mounts), PIPER_TABLE_LAYOUT.mounts.map(({ position }) => position));
   assert.equal(await page.locator('.performance-stats canvas:visible').count(), 3);
   await mkdir('artifacts', { recursive: true });
   await page.screenshot({ path: 'artifacts/piper-scene2-desktop.png' });

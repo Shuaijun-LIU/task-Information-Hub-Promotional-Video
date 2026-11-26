@@ -1,28 +1,40 @@
-<mujoco model="piper green corner table">
+<mujoco model="piper compact green workbench">
   <compiler angle="degree" autolimits="true"/>
   <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10"/>
   <visual><headlight diffuse=".7 .7 .7" ambient=".3 .3 .3" specular=".15 .15 .15"/></visual>
   <asset>
     <model name="piper_model" file="piper.xml"/>
-    <material name="table_green" rgba=".012 .08 .055 1" specular=".25" shininess=".15"/>
-    <material name="table_frame_green" rgba=".012 .063 .045 1" specular=".2" shininess=".12"/>
+    <material name="table_green" rgba=".0025 .018 .0095 1" specular=".35" shininess=".3"/>
+    <material name="table_silver" rgba=".52 .56 .60 1" specular=".65" shininess=".45"/>
   </asset>
   <worldbody>
     <light pos="0 -2 4" dir="0 .4 -1" directional="true"/>
-    <body name="green_table">
-      <geom name="table_top" type="box" pos="0 0 .75" size=".8 .8 .03" material="table_green"/>
-      <geom name="table_leg_sw" type="box" pos="-.70 -.70 .36" size=".035 .035 .36" material="table_frame_green"/>
-      <geom name="table_leg_se" type="box" pos=".70 -.70 .36" size=".035 .035 .36" material="table_frame_green"/>
-      <geom name="table_leg_ne" type="box" pos=".70 .70 .36" size=".035 .035 .36" material="table_frame_green"/>
-      <geom name="table_leg_nw" type="box" pos="-.70 .70 .36" size=".035 .035 .36" material="table_frame_green"/>
-      <geom name="table_apron_south" type="box" pos="0 -.70 .68" size=".70 .025 .04" material="table_frame_green"/>
-      <geom name="table_apron_north" type="box" pos="0 .70 .68" size=".70 .025 .04" material="table_frame_green"/>
-      <geom name="table_apron_west" type="box" pos="-.70 0 .68" size=".025 .70 .04" material="table_frame_green"/>
-      <geom name="table_apron_east" type="box" pos=".70 0 .68" size=".025 .70 .04" material="table_frame_green"/>
+    <!-- The same two floor slabs used by Assembly1; the workbench stands on the inset. -->
+    <body name="assembly_platform" pos="0 0 .05">
+      <geom name="assembly_platform_surface" type="box" size="1.15 1.15 .05" rgba=".25 .27 .29 1"/>
     </body>
-    <frame pos="-0.65 -0.65 .78" euler="0 0 45"><attach model="piper_model" body="base_link" prefix="r0_"/></frame>
-    <frame pos="0.65 -0.65 .78" euler="0 0 135"><attach model="piper_model" body="base_link" prefix="r1_"/></frame>
-    <frame pos="0.65 0.65 .78" euler="0 0 225"><attach model="piper_model" body="base_link" prefix="r2_"/></frame>
-    <frame pos="-0.65 0.65 .78" euler="0 0 315"><attach model="piper_model" body="base_link" prefix="r3_"/></frame>
+    <body name="platform_inset" pos="0 0 .106">
+      <geom name="platform_inset_surface" type="box" size=".82 .82 .006" rgba=".33 .35 .36 1"/>
+    </body>
+    <body name="green_table" pos="0 0 .112">
+      <geom name="table_top" type="box" pos="0 0 .7575" size=".6 .6 .0225" material="table_green"/>
+      <geom name="table_edge_band" type="box" pos="0 0 .732" size=".602 .602 .007" material="table_silver"/>
+      <geom name="table_leg_sw" type="box" pos="-0.49 -0.49 .3755" size=".024 .024 .3595" material="table_silver"/>
+      <geom name="table_foot_sw" type="cylinder" pos="-0.49 -0.49 .008" size=".030 .008" material="table_silver"/>
+      <geom name="table_leg_se" type="box" pos="0.49 -0.49 .3755" size=".024 .024 .3595" material="table_silver"/>
+      <geom name="table_foot_se" type="cylinder" pos="0.49 -0.49 .008" size=".030 .008" material="table_silver"/>
+      <geom name="table_leg_ne" type="box" pos="0.49 0.49 .3755" size=".024 .024 .3595" material="table_silver"/>
+      <geom name="table_foot_ne" type="cylinder" pos="0.49 0.49 .008" size=".030 .008" material="table_silver"/>
+      <geom name="table_leg_nw" type="box" pos="-0.49 0.49 .3755" size=".024 .024 .3595" material="table_silver"/>
+      <geom name="table_foot_nw" type="cylinder" pos="-0.49 0.49 .008" size=".030 .008" material="table_silver"/>
+      <geom name="table_apron_south" type="box" pos="0 -.49 .70" size=".49 .020 .030" material="table_silver"/>
+      <geom name="table_apron_north" type="box" pos="0 .49 .70" size=".49 .020 .030" material="table_silver"/>
+      <geom name="table_apron_west" type="box" pos="-.49 0 .70" size=".020 .49 .030" material="table_silver"/>
+      <geom name="table_apron_east" type="box" pos=".49 0 .70" size=".020 .49 .030" material="table_silver"/>
+    </body>
+    <frame pos="-0.43 -0.43 .892" euler="0 0 45"><attach model="piper_model" body="base_link" prefix="r0_"/></frame>
+    <frame pos="0.43 -0.43 .892" euler="0 0 135"><attach model="piper_model" body="base_link" prefix="r1_"/></frame>
+    <frame pos="0.43 0.43 .892" euler="0 0 225"><attach model="piper_model" body="base_link" prefix="r2_"/></frame>
+    <frame pos="-0.43 0.43 .892" euler="0 0 315"><attach model="piper_model" body="base_link" prefix="r3_"/></frame>
   </worldbody>
 </mujoco>

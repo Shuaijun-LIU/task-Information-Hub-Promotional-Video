@@ -2,9 +2,11 @@
 
 ## Scene and zero pose
 
-Scene 2 contains four independent AgileX PiPER arms and one fixed dark-green
-square table. The table is 1.6 × 1.6 m, with a 0.78 m top surface. Mount centers
-are `(±0.65, ±0.65, 0.78)` m. Each arm's forward direction points toward the
+Scene 2 contains four independent AgileX PiPER arms and a compact workbench on the original Assembly1 floor. The table is
+1.2 × 1.2 m, with a dark-green top and silver-gray frame, legs and feet.
+The original floor inset is 0.112 m above world zero; the 0.78 m table
+therefore has a 0.892 m world-space top surface. Mount centers are
+`(±0.43, ±0.43, 0.892)` m. Each arm's forward direction points toward the
 table center. The arm group starts at `[0, 0, 0, 0, 0, 0]`, with closed grippers.
 
 This is the folded, nearly parallel upper-arm/forearm pose shown in the
@@ -64,12 +66,12 @@ details, and white/red branding.
 | Component | Scene 2 appearance |
 |---|---|
 | Base and shoulder motor housing | Near-black |
-| Upper arm and forearm structures | Dark gunmetal gray |
+| Upper arm and forearm structures | Deep silver-gray metal |
 | Elbow and joint covers | Black/dark charcoal |
 | Wrist, tool flange and gripper | Predominantly black |
 | Existing logo lettering and accents | White/silver and red details retained |
-| Tabletop | Matte dark green |
-| Table legs and supporting frame | Deeper green |
+| Tabletop | Dark-green coated surface |
+| Table legs and supporting frame | Silver-gray metal |
 
 Color values approximate the photographs; they are visual material settings,
 not a manufacturer-specified paint code. The model retains separate material
@@ -87,3 +89,14 @@ npm run verify:scene2
 
 The browser check verifies all four control targets, gripper-state preservation
 when changing arms, bounded IK, reset, diagnostics and local asset loading.
+
+## Rendering finish
+
+Scene 2 retains Assembly1's two gray floor slabs, grid and the same locally
+hosted lobby HDR background. Neutral studio reflections keep the metal
+silver-gray without changing that visible background. Table feet sit directly on the original inset
+surface. Separate physical materials give the arm links a lighter silver-gray
+metal finish, keep black motor and gripper housings, and distinguish the
+green coated tabletop from the silver frame. Small tabletop/metal edge
+bevels, fine coating grain, environment reflections and live soft shadows
+add surface detail without changing the robot's joints or controls.

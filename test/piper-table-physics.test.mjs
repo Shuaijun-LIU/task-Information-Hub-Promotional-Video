@@ -7,14 +7,20 @@ import { PIPER_TABLE_LAYOUT } from '../src/piperTableLayout.js';
 
 const reference = JSON.parse(readFileSync(new URL('./fixtures/piper-official-kinematics.json', import.meta.url)));
 
-test('Scene 2 has only four arms and the green table, with official zero, limits, axes, and stable dynamics', async () => {
+test('Scene 2 reuses the floor and supports four arms on the compact table, with official zero and stable dynamics', async () => {
   const { mujoco, model, data } = await createTableModel();
   try {
-    assert.equal(model.nbody, 38);
+    assert.equal(model.nbody, 40);
     assert.equal(model.nq, 32);
     assert.equal(model.nu, 28);
     const names = Array.from({ length: model.nbody }, (_, i) => modelName(model, model.name_bodyadr[i]));
-    assert.ok(names.every((name) => name === 'world' || name === 'green_table' || /^r[0-3]_(base_link|link[1-8])$/.test(name)));
+    assert.ok(names.every((name) => name === 'world' || ['green_table', 'assembly_platform', 'platform_inset'].includes(name) || /^r[0-3]_(base_link|link[1-8])$/.test(name)));
+    const floorTop = namedId(model, 'body', 'platform_inset');
+    assert.ok(Math.abs(model.body_pos[floorTop * 3 + 2] + 0.006 - PIPER_TABLE_LAYOUT.floorHeight) < 1e-12);
+    const top = namedId(model, 'geom', 'table_top');
+    assert.equal(model.geom_size[top * 3] * 2, 1.2);
+    const leg = namedId(model, 'geom', 'table_leg_sw');
+    assert.notEqual(model.geom_matid[top], model.geom_matid[leg], 'green coating and silver frame use separate materials');
     let maximumPositionError = 0;
     for (const q of [[0, 0, 0, 0, 0, 0], [0.3, 0.45, -0.7, 0.2, 0.25, -0.5]]) {
       for (let arm = 0; arm < 4; arm += 1) {

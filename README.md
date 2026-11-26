@@ -12,10 +12,11 @@ screwdriver, powered driver, hammer, and handover station are preserved.
 
 ## Scene 2 — Green Corner Table
 
-Four PiPER arms sit at the four corners of a dark-green square table. The
-original assembly objects are removed from this scene. It opens in the
+Four PiPER arms sit at the four corners of a compact table with a dark-green
+top and silver-gray frame. It retains the original ground and lobby background
+while removing the assembly parts and tools. It opens in the
 manufacturer's folded zero pose, with corrected joint limits and frame
-calibration, bounded IK, and a black/gunmetal material palette based on
+calibration, bounded IK, and a black/silver-gray material palette based on
 manufacturer photographs. Controls are shared with Scene 1.
 
 [Model sources, joint audit and color reference](docs/piper-scene2-model-audit.md).

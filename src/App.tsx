@@ -11,6 +11,7 @@ import type { IkContextValue, MujocoModel, MujocoSimAPI } from 'mujoco-react';
 import { consumeMujocoContacts } from './mujocoContact.js';
 import { scene } from './configs';
 import { SceneSwitcher } from './SceneSwitcher';
+import { TablePresentation } from './TablePresentation';
 import type { ControlTarget } from './controlTargets.js';
 import { IndustrialArmController } from './controllers/IndustrialArmController';
 import { useSelectedIkController } from './controllers/useSelectedIkController';
@@ -272,12 +273,16 @@ export function App() {
         <Debug showSites={debug.sites} showJoints={debug.joints} />
       </group>
       <Environment files={`${import.meta.env.BASE_URL}assets/environment/st_fagans_interior_1k.hdr`}
-        background={scene.key !== 'piperTable'} backgroundBlurriness={1} backgroundIntensity={0.6} environmentIntensity={0.5} />
-      {scene.key === 'piperTable' && <color attach="background" args={['#e4e8e5']} />}
-      <ambientLight intensity={0.4} />
-      <directionalLight position={[2, -2, 5]} intensity={1.5} castShadow />
-      <directionalLight position={[-1, 1, 3]} intensity={0.3} />
-      {scene.key !== 'piperTable' && <gridHelper args={[4, 40, '#64748b', '#94a3b8']} rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.001]} />}
+        background={scene.key === 'piperTable' ? 'only' : true} backgroundBlurriness={1} backgroundIntensity={0.6}
+        environmentIntensity={scene.key === 'piperTable' ? 0.75 : 0.5} />
+      {scene.key === 'piperTable' && <Environment files={`${import.meta.env.BASE_URL}assets/environment/studio_small_03_1k.hdr`}
+        background={false} backgroundBlurriness={1} backgroundIntensity={0.6} environmentIntensity={0.75} />}
+      {scene.key === 'piperTable' ? <TablePresentation /> : <>
+        <ambientLight intensity={0.4} />
+        <directionalLight position={[2, -2, 5]} intensity={1.5} castShadow />
+        <directionalLight position={[-1, 1, 3]} intensity={0.3} />
+      </>}
+      <gridHelper args={[4, 40, '#64748b', '#94a3b8']} rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.001]} />
       <Stats parent={statsParent} showPanel={0} />
       <Stats parent={statsParent} showPanel={1} />
       <Stats parent={statsParent} showPanel={2} />
