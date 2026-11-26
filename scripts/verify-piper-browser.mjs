@@ -10,6 +10,7 @@ const browser = await chromium.launch({
   args: ['--disable-gpu', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
 });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+page.setDefaultTimeout(15_000);
 const errors = [];
 const requests = [];
 page.on('pageerror', (error) => errors.push(error.message));
@@ -62,11 +63,14 @@ try {
     console.log(`PASS Arm ${arm + 1}: gripper open/close, IK isolation, UI reset`);
   }
 
+  console.log('Checking simulation pause and speed');
   await setChecked('Simulation.paused', true);
+  console.log('Pause checked');
   await page.waitForTimeout(150);
   const stopped = await page.evaluate(() => window.robotDemo.getSimulationTime());
   await page.waitForTimeout(250);
   assert.equal(await page.evaluate(() => window.robotDemo.getSimulationTime()), stopped, 'pause stops physics');
+  console.log('Pause stops physics');
   const speed = control('Simulation.speed');
   await speed.fill('0.5');
   await speed.press('Enter');
@@ -74,6 +78,7 @@ try {
   await setChecked('Simulation.paused', false);
   await page.waitForFunction((time) => window.robotDemo.getSimulationTime() > time, stopped);
   for (const id of ['Simulation.gravityCompensation', 'Simulation.gizmo', 'Debug.contacts', 'Debug.sites', 'Debug.joints']) {
+    console.log('Checking', id);
     const input = control(id);
     const previous = await input.isChecked();
     await setChecked(id, !previous);
