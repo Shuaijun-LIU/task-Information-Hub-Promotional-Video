@@ -7,8 +7,9 @@ import {
   DataTexture, GridHelper, Mesh, MeshPhysicalMaterial, PCFSoftShadowMap,
   RepeatWrapping, RGBAFormat, UnsignedByteType,
 } from 'three';
-import type { BufferGeometry, Material } from 'three';
+import type { BufferGeometry, Material, Texture } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { applyRedBirdieFinish } from './redBirdieMaterials';
 
 const MJ_GEOM_BOX = 6;
 
@@ -42,6 +43,7 @@ export function TablePresentation() {
     grain: powderCoatGrain(),
     materials: new Map<string, MeshPhysicalMaterial>(),
     geometries: new Set<BufferGeometry>(),
+    textures: new Map<string, Texture>(),
   }), []);
 
   useEffect(() => {
@@ -53,6 +55,7 @@ export function TablePresentation() {
       resources.grain.dispose();
       resources.materials.forEach((material) => material.dispose());
       resources.geometries.forEach((geometry) => geometry.dispose());
+      resources.textures.forEach((texture) => texture.dispose());
       delete document.documentElement.dataset.presentationStatus;
       delete document.documentElement.dataset.presentationMeshes;
     };
@@ -82,6 +85,7 @@ export function TablePresentation() {
       const bodyName = modelName(model, model.name_bodyadr[model.geom_bodyid[geom]]);
       const matId = model.geom_matid[geom];
       const matName = matId < 0 ? '' : modelName(model, named.name_matadr[matId]).replace(/^r\d+_/, '');
+      if (applyRedBirdieFinish(mesh, model, geom, matName, geomName, resources)) continue;
       const floor = bodyName === 'assembly_platform' || bodyName === 'platform_inset';
       const tabletop = geomName === 'table_top';
       const tableMetal = geomName.startsWith('table_') && !tabletop;

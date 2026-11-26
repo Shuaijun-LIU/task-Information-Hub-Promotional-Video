@@ -4,6 +4,8 @@
   <visual><headlight diffuse=".7 .7 .7" ambient=".3 .3 .3" specular=".15 .15 .15"/></visual>
   <asset>
     <model name="piper_model" file="piper.xml"/>
+    <model name="red_birdie_box" file="../red-birdie/box.xml"/>
+    <model name="red_birdie_plush" file="../red-birdie/plush.xml"/>
     <material name="table_green" rgba=".0025 .018 .0095 1" specular=".35" shininess=".3"/>
     <material name="table_silver" rgba=".52 .56 .60 1" specular=".65" shininess=".45"/>
   </asset>
@@ -36,5 +38,7 @@
     <frame pos="0.43 -0.43 .892" euler="0 0 135"><attach model="piper_model" body="base_link" prefix="r1_"/></frame>
     <frame pos="0.43 0.43 .892" euler="0 0 225"><attach model="piper_model" body="base_link" prefix="r2_"/></frame>
     <frame pos="-0.43 0.43 .892" euler="0 0 315"><attach model="piper_model" body="base_link" prefix="r3_"/></frame>
+    <frame pos="0 .01 .8922" euler="0 0 15"><attach model="red_birdie_box" body="box" prefix="package_"/></frame>
+    <frame pos="0 .01 .8922" euler="0 0 15"><attach model="red_birdie_plush" body="plush" prefix="toy_"/></frame>
   </worldbody>
 </mujoco>

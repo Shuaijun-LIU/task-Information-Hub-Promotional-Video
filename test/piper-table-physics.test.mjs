@@ -10,11 +10,11 @@ const reference = JSON.parse(readFileSync(new URL('./fixtures/piper-official-kin
 test('Scene 2 reuses the floor and supports four arms on the compact table, with official zero and stable dynamics', async () => {
   const { mujoco, model, data } = await createTableModel();
   try {
-    assert.equal(model.nbody, 40);
-    assert.equal(model.nq, 32);
-    assert.equal(model.nu, 28);
+    assert.equal(model.nbody, 45);
+    assert.equal(model.nq, 49);
+    assert.equal(model.nu, 31);
     const names = Array.from({ length: model.nbody }, (_, i) => modelName(model, model.name_bodyadr[i]));
-    assert.ok(names.every((name) => name === 'world' || ['green_table', 'assembly_platform', 'platform_inset'].includes(name) || /^r[0-3]_(base_link|link[1-8])$/.test(name)));
+    assert.ok(names.every((name) => name === 'world' || ['green_table', 'assembly_platform', 'platform_inset', 'package_box', 'package_lid', 'package_flap_left', 'package_flap_right', 'toy_plush'].includes(name) || /^r[0-3]_(base_link|link[1-8])$/.test(name)));
     const floorTop = namedId(model, 'body', 'platform_inset');
     assert.ok(Math.abs(model.body_pos[floorTop * 3 + 2] + 0.006 - PIPER_TABLE_LAYOUT.floorHeight) < 1e-12);
     const top = namedId(model, 'geom', 'table_top');
@@ -51,13 +51,13 @@ test('Scene 2 reuses the floor and supports four arms on the compact table, with
     }
     console.log(`Official URDF FK maximum joint-origin difference: ${(maximumPositionError * 1000).toFixed(4)} mm`);
     mujoco.mj_resetData(model, data);
-    data.qpos.fill(0);
+    data.qpos.fill(0, 0, 32);
     data.ctrl.fill(0);
     mujoco.mj_forward(model, data);
     assert.ok(Array.from(data.actuator_length).every((value) => Math.abs(value) < 1e-10), 'zero controls represent zero joint coordinates');
     for (let i = 0; i < 500; i += 1) mujoco.mj_step(model, data);
     assert.ok(Array.from(data.qpos).every(Number.isFinite));
-    assert.ok(Math.max(...Array.from(data.qpos, Math.abs)) < 0.003, 'folded zero holds after one simulated second');
+    assert.ok(Math.max(...Array.from(data.qpos.slice(0,32), Math.abs)) < 0.003, 'folded zero holds after one simulated second');
     data.ctrl[6] = 0.035;
     for (let i = 0; i < 500; i += 1) mujoco.mj_step(model, data);
     const left = namedId(model, 'jnt', 'r0_joint7');

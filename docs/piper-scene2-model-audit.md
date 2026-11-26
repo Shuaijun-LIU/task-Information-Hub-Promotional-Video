@@ -100,3 +100,14 @@ metal finish, keep black motor and gripper housings, and distinguish the
 green coated tabletop from the silver frame. Small tabletop/metal edge
 bevels, fine coating grain, environment reflections and live soft shadows
 add surface detail without changing the robot's joints or controls.
+
+## Red Birdie task objects
+
+The tabletop now contains the photo-referenced Red Birdie plush inside an
+independent carton. Both have separate free joints, collision shapes and
+inertias. The carton's lid and two folding flaps have three additional
+actuators after the original 28 robot controls. Reset restores the closed,
+packed state. Native dynamics checks cover stable containment, opening,
+separate removal/drop of the toy, and reset. `npm run verify:redbird` checks
+the package controls, textured rendering and inspection views in a browser.
+[Reconstruction and asset details](../public/assets/red-birdie/README.md).

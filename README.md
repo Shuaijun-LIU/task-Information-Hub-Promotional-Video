@@ -19,6 +19,11 @@ manufacturer's folded zero pose, with corrected joint limits and frame
 calibration, bounded IK, and a black/silver-gray material palette based on
 manufacturer photographs. Controls are shared with Scene 1.
 
+The photo-referenced Red Birdie plush starts inside its own separate carton on
+the tabletop. Package controls open/close the hinged lid and folding flaps,
+and provide a close inspection view. Both objects support physical dragging;
+reset restores the packed state. [Asset details](public/assets/red-birdie/README.md).
+
 [Model sources, joint audit and color reference](docs/piper-scene2-model-audit.md).
 Use `npm run verify:scene2` with the preview server running, or set `SCENE_URL`
 to the deployed Scene 2 URL.

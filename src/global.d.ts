@@ -2,6 +2,10 @@ import type { ThreeElements } from '@react-three/fiber';
 
 declare global {
   interface Window {
+    redBirdieTask?: {
+      setOpen(open: boolean): void;
+      getState(): { box: number[]; plush: number[]; lid: number; leftFlap: number; rightFlap: number };
+    };
     robotDemo?: {
       getSimulationTime(): number;
       getCtrl(): number[];

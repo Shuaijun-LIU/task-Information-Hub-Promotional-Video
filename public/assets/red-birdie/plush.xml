@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="photo_referenced_red_birdie">
+  <compiler angle="degree" meshdir="meshes" texturedir="textures" inertiafromgeom="false" />
+  <asset>
+    <texture name="t_box_back" type="2d" file="box_back.png" />
+    <material name="m_box_back" texture="t_box_back" texrepeat="1 1" specular=".08" shininess=".15" />
+    <texture name="t_box_front" type="2d" file="box_front.png" />
+    <material name="m_box_front" texture="t_box_front" texrepeat="1 1" specular=".08" shininess=".15" />
+    <texture name="t_box_side" type="2d" file="box_side.png" />
+    <material name="m_box_side" texture="t_box_side" texrepeat="1 1" specular=".08" shininess=".15" />
+    <texture name="t_box_top" type="2d" file="box_top.png" />
+    <material name="m_box_top" texture="t_box_top" texrepeat="1 1" specular=".08" shininess=".15" />
+    <texture name="t_paper_inner" type="2d" file="paper_inner.png" />
+    <material name="m_paper_inner" texture="t_paper_inner" texrepeat="1 1" specular=".08" shininess=".15" />
+    <texture name="t_rope" type="2d" file="rope.png" />
+    <material name="m_rope" texture="t_rope" texrepeat="1 1" specular=".08" shininess=".15" />
+    <mesh name="back" file="back.obj" />
+    <mesh name="back_inside" file="back_inside.obj" />
+    <mesh name="bottom" file="bottom.obj" />
+    <mesh name="bottom_inside" file="bottom_inside.obj" />
+    <mesh name="flap_left" file="flap_left.obj" />
+    <mesh name="flap_left_inside" file="flap_left_inside.obj" />
+    <mesh name="flap_right" file="flap_right.obj" />
+    <mesh name="flap_right_inside" file="flap_right_inside.obj" />
+    <mesh name="front" file="front.obj" />
+    <mesh name="front_inside" file="front_inside.obj" />
+    <mesh name="left" file="left.obj" />
+    <mesh name="left_inside" file="left_inside.obj" />
+    <mesh name="lid" file="lid.obj" />
+    <mesh name="lid_inside" file="lid_inside.obj" />
+    <mesh name="right" file="right.obj" />
+    <mesh name="right_inside" file="right_inside.obj" />
+    <mesh name="rope_left" file="rope_left.obj" />
+    <mesh name="rope_right" file="rope_right.obj" />
+    <mesh name="tuck_tab" file="tuck_tab.obj" />
+    <mesh name="tuck_tab_inside" file="tuck_tab_inside.obj" />
+    <mesh name="body" file="body.obj" />
+    <mesh name="belly" file="belly.obj" />
+    <mesh name="wings" file="wings.obj" />
+    <mesh name="feet" file="feet.obj" />
+    <mesh name="toe_seams" file="toe_seams.obj" />
+    <mesh name="beak" file="beak.obj" />
+    <mesh name="eye_white" file="eye_white.obj" />
+    <mesh name="eye_blue" file="eye_blue.obj" />
+    <mesh name="eye_black" file="eye_black.obj" />
+    <mesh name="eye_stitches" file="eye_stitches.obj" />
+    <mesh name="crest" file="crest.obj" />
+    <mesh name="tail" file="tail.obj" />
+    <mesh name="back_seam" file="back_seam.obj" />
+    <mesh name="fur" file="fur.obj" />
+    <texture name="t_fabric_red" type="2d" file="fabric_red.png" />
+    <material name="m_fabric_red" texture="t_fabric_red" rgba="1 1 1 1" specular=".05" shininess=".1" />
+    <texture name="t_fabric_gold" type="2d" file="fabric_gold.png" />
+    <material name="m_fabric_gold" texture="t_fabric_gold" rgba="1 1 1 1" specular=".05" shininess=".1" />
+    <texture name="t_felt_orange" type="2d" file="felt_orange.png" />
+    <material name="m_felt_orange" texture="t_felt_orange" rgba="1 1 1 1" specular=".05" shininess=".1" />
+    <texture name="t_fabric_white" type="2d" file="fabric_white.png" />
+    <material name="m_fabric_white" texture="t_fabric_white" rgba="1 1 1 1" specular=".05" shininess=".1" />
+    <texture name="t_belly" type="2d" file="belly.png" />
+    <material name="m_belly" texture="t_belly" rgba="1 1 1 1" specular=".05" shininess=".1" />
+    <material name="m_eye_blue" rgba=".008 .35 .70 1" />
+    <material name="m_eye_black" rgba=".001 .002 .003 1" />
+    <material name="m_toe_thread" rgba=".20 .10 .025 1" />
+    <material name="m_red_thread" rgba=".19 .002 .015 1" />
+    <material name="m_window" rgba="1 1 1 .10" />
+  </asset>
+  <worldbody>
+    <body name="plush" pos="0 -.013 .0033">
+      <freejoint name="plush_free" />
+      <inertial pos="0 -.004 .11" mass=".17" diaginertia=".00085 .00096 .00065" />
+      <geom name="v_body" type="mesh" mesh="body" material="m_fabric_red" contype="0" conaffinity="0" group="2" />
+      <geom name="v_belly" type="mesh" mesh="belly" material="m_belly" contype="0" conaffinity="0" group="2" />
+      <geom name="v_wings" type="mesh" mesh="wings" material="m_fabric_red" contype="0" conaffinity="0" group="2" />
+      <geom name="v_feet" type="mesh" mesh="feet" material="m_fabric_gold" contype="0" conaffinity="0" group="2" />
+      <geom name="v_toe_seams" type="mesh" mesh="toe_seams" material="m_toe_thread" contype="0" conaffinity="0" group="2" />
+      <geom name="v_beak" type="mesh" mesh="beak" material="m_fabric_red" contype="0" conaffinity="0" group="2" />
+      <geom name="v_eye_white" type="mesh" mesh="eye_white" material="m_fabric_white" contype="0" conaffinity="0" group="2" />
+      <geom name="v_eye_blue" type="mesh" mesh="eye_blue" material="m_eye_blue" contype="0" conaffinity="0" group="2" />
+      <geom name="v_eye_black" type="mesh" mesh="eye_black" material="m_eye_black" contype="0" conaffinity="0" group="2" />
+      <geom name="v_eye_stitches" type="mesh" mesh="eye_stitches" material="m_fabric_white" contype="0" conaffinity="0" group="2" />
+      <geom name="v_crest" type="mesh" mesh="crest" material="m_felt_orange" contype="0" conaffinity="0" group="2" />
+      <geom name="v_tail" type="mesh" mesh="tail" material="m_felt_orange" contype="0" conaffinity="0" group="2" />
+      <geom name="v_back_seam" type="mesh" mesh="back_seam" material="m_red_thread" contype="0" conaffinity="0" group="2" />
+      <geom name="v_fur" type="mesh" mesh="fur" material="m_fabric_red" contype="0" conaffinity="0" group="2" />
+      <geom name="c_core" type="ellipsoid" pos="0 -.002 .119" size=".080 .055 .091" group="3" rgba="0 0 0 0" friction=".9 .02 .002" condim="4" solref=".008 1" solimp=".95 .99 .001" margin=".0001" />
+      <geom name="c_wing_left" type="ellipsoid" pos="-.081 -.005 .124" size=".021 .022 .047" group="3" rgba="0 0 0 0" friction=".9 .02 .002" condim="4" solref=".008 1" solimp=".95 .99 .001" margin=".0001" />
+      <geom name="c_wing_right" type="ellipsoid" pos=".081 -.005 .124" size=".021 .022 .047" group="3" rgba="0 0 0 0" friction=".9 .02 .002" condim="4" solref=".008 1" solimp=".95 .99 .001" margin=".0001" />
+      <geom name="c_foot_left" type="ellipsoid" pos="-.046 -.040 .018" size=".028 .027 .018" group="3" rgba="0 0 0 0" friction=".9 .02 .002" condim="4" solref=".008 1" solimp=".95 .99 .001" margin=".0001" />
+      <geom name="c_foot_right" type="ellipsoid" pos=".046 -.040 .018" size=".028 .027 .018" group="3" rgba="0 0 0 0" friction=".9 .02 .002" condim="4" solref=".008 1" solimp=".95 .99 .001" margin=".0001" />
+      <geom name="c_soft_base" type="box" pos="0 0 .014" size=".048 .034 .014" group="3" rgba="0 0 0 0" friction=".9 .02 .002" condim="4" solref=".008 1" solimp=".95 .99 .001" margin=".0001" />
+    </body>
+  </worldbody>
+  </mujoco>

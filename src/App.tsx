@@ -12,6 +12,7 @@ import { consumeMujocoContacts } from './mujocoContact.js';
 import { scene } from './configs';
 import { SceneSwitcher } from './SceneSwitcher';
 import { TablePresentation } from './TablePresentation';
+import { RedBirdieControls } from './RedBirdieControls';
 import type { ControlTarget } from './controlTargets.js';
 import { IndustrialArmController } from './controllers/IndustrialArmController';
 import { useSelectedIkController } from './controllers/useSelectedIkController';
@@ -268,6 +269,7 @@ export function App() {
       <SceneChildren target={target} resetGeneration={resetGeneration} showGizmo={sim.gizmo} onReset={reset} controllerRef={controllerRef} />
       <ClickSelectOverlay />
       <DragInteraction />
+      {scene.key === 'piperTable' && <RedBirdieControls />}
       <group userData={{ sensorOverlay: true }}>
         <ContactMarkers visible={debug.contacts} />
         <Debug showSites={debug.sites} showJoints={debug.joints} />

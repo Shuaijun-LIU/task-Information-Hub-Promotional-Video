@@ -13,7 +13,8 @@
     "build:pages": "vite build --base=/task-Information-Hub-Promotional-Video/",
     "verify:browser": "node scripts/verify-piper-browser.mjs",
     "preview": "vite preview",
-    "verify:scene2": "node scripts/verify-piper-table-browser.mjs"
+    "verify:scene2": "node scripts/verify-piper-table-browser.mjs",
+    "verify:redbird": "node scripts/verify-red-birdie-browser.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.7",

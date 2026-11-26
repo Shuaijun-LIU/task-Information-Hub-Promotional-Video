@@ -15,6 +15,7 @@ export async function createTableModel() {
     }
   };
   visit('piper-table/');
+  visit('red-birdie/');
   visit('piper-assembly1/robots/piper/assets/');
   const model = mujoco.MjModel.loadFromXML('/working/piper-table/scene.xml');
   return { mujoco, model, data: new mujoco.MjData(model) };
