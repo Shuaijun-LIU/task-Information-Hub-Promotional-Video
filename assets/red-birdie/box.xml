@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="photo_referenced_red_birdie">
+  <compiler angle="degree" meshdir="meshes" texturedir="textures" inertiafromgeom="false" />
+  <asset>
+    <texture name="t_box_back" type="2d" file="box_back.png" />
+    <material name="m_box_back" texture="t_box_back" texrepeat="1 1" specular=".08" shininess=".15" />
+    <texture name="t_box_front" type="2d" file="box_front.png" />
+    <material name="m_box_front" texture="t_box_front" texrepeat="1 1" specular=".08" shininess=".15" />
+    <texture name="t_box_side" type="2d" file="box_side.png" />
+    <material name="m_box_side" texture="t_box_side" texrepeat="1 1" specular=".08" shininess=".15" />
+    <texture name="t_box_top" type="2d" file="box_top.png" />
+    <material name="m_box_top" texture="t_box_top" texrepeat="1 1" specular=".08" shininess=".15" />
+    <texture name="t_paper_inner" type="2d" file="paper_inner.png" />
+    <material name="m_paper_inner" texture="t_paper_inner" texrepeat="1 1" specular=".08" shininess=".15" />
+    <texture name="t_rope" type="2d" file="rope.png" />
+    <material name="m_rope" texture="t_rope" texrepeat="1 1" specular=".08" shininess=".15" />
+    <mesh name="back" file="back.obj" />
+    <mesh name="back_inside" file="back_inside.obj" />
+    <mesh name="bottom" file="bottom.obj" />
+    <mesh name="bottom_inside" file="bottom_inside.obj" />
+    <mesh name="flap_left" file="flap_left.obj" />
+    <mesh name="flap_left_inside" file="flap_left_inside.obj" />
+    <mesh name="flap_right" file="flap_right.obj" />
+    <mesh name="flap_right_inside" file="flap_right_inside.obj" />
+    <mesh name="front" file="front.obj" />
+    <mesh name="front_inside" file="front_inside.obj" />
+    <mesh name="left" file="left.obj" />
+    <mesh name="left_inside" file="left_inside.obj" />
+    <mesh name="lid" file="lid.obj" />
+    <mesh name="lid_inside" file="lid_inside.obj" />
+    <mesh name="right" file="right.obj" />
+    <mesh name="right_inside" file="right_inside.obj" />
+    <mesh name="rope_left" file="rope_left.obj" />
+    <mesh name="rope_right" file="rope_right.obj" />
+    <mesh name="tuck_tab" file="tuck_tab.obj" />
+    <mesh name="tuck_tab_inside" file="tuck_tab_inside.obj" />
+    <mesh name="body" file="body.obj" />
+    <mesh name="belly" file="belly.obj" />
+    <mesh name="wings" file="wings.obj" />
+    <mesh name="feet" file="feet.obj" />
+    <mesh name="toe_seams" file="toe_seams.obj" />
+    <mesh name="beak" file="beak.obj" />
+    <mesh name="eye_white" file="eye_white.obj" />
+    <mesh name="eye_blue" file="eye_blue.obj" />
+    <mesh name="eye_black" file="eye_black.obj" />
+    <mesh name="eye_stitches" file="eye_stitches.obj" />
+    <mesh name="crest" file="crest.obj" />
+    <mesh name="tail" file="tail.obj" />
+    <mesh name="back_seam" file="back_seam.obj" />
+    <mesh name="fur" file="fur.obj" />
+    <texture name="t_fabric_red" type="2d" file="fabric_red.png" />
+    <material name="m_fabric_red" texture="t_fabric_red" rgba="1 1 1 1" specular=".05" shininess=".1" />
+    <texture name="t_fabric_gold" type="2d" file="fabric_gold.png" />
+    <material name="m_fabric_gold" texture="t_fabric_gold" rgba="1 1 1 1" specular=".05" shininess=".1" />
+    <texture name="t_felt_orange" type="2d" file="felt_orange.png" />
+    <material name="m_felt_orange" texture="t_felt_orange" rgba="1 1 1 1" specular=".05" shininess=".1" />
+    <texture name="t_fabric_white" type="2d" file="fabric_white.png" />
+    <material name="m_fabric_white" texture="t_fabric_white" rgba="1 1 1 1" specular=".05" shininess=".1" />
+    <texture name="t_belly" type="2d" file="belly.png" />
+    <material name="m_belly" texture="t_belly" rgba="1 1 1 1" specular=".05" shininess=".1" />
+    <material name="m_eye_blue" rgba=".008 .35 .70 1" />
+    <material name="m_eye_black" rgba=".001 .002 .003 1" />
+    <material name="m_toe_thread" rgba=".20 .10 .025 1" />
+    <material name="m_red_thread" rgba=".19 .002 .015 1" />
+    <material name="m_window" rgba="1 1 1 .10" />
+  </asset>
+  <worldbody>
+    <body name="box" pos="0 0 0">
+      <freejoint name="box_free" />
+      <inertial pos="0 0 0.1376" mass="0.105" diaginertia="0.001211875 0.0013195 0.000739375" />
+      <geom name="v_front" type="mesh" mesh="front" material="m_box_front" pos="0 0 0" contype="0" conaffinity="0" group="2" />
+      <geom name="v_front_inside" type="mesh" mesh="front_inside" material="m_paper_inner" pos="0 0 0" contype="0" conaffinity="0" group="2" />
+      <geom name="v_back" type="mesh" mesh="back" material="m_box_back" pos="0 0 0" contype="0" conaffinity="0" group="2" />
+      <geom name="v_back_inside" type="mesh" mesh="back_inside" material="m_paper_inner" pos="0 0 0" contype="0" conaffinity="0" group="2" />
+      <geom name="v_left" type="mesh" mesh="left" material="m_box_side" pos="0 0 0" contype="0" conaffinity="0" group="2" />
+      <geom name="v_left_inside" type="mesh" mesh="left_inside" material="m_paper_inner" pos="0 0 0" contype="0" conaffinity="0" group="2" />
+      <geom name="v_right" type="mesh" mesh="right" material="m_box_side" pos="0 0 0" contype="0" conaffinity="0" group="2" />
+      <geom name="v_right_inside" type="mesh" mesh="right_inside" material="m_paper_inner" pos="0 0 0" contype="0" conaffinity="0" group="2" />
+      <geom name="v_bottom" type="mesh" mesh="bottom" material="m_box_side" pos="0 0 0" contype="0" conaffinity="0" group="2" />
+      <geom name="v_bottom_inside" type="mesh" mesh="bottom_inside" material="m_paper_inner" pos="0 0 0" contype="0" conaffinity="0" group="2" />
+      <geom name="v_rope_left" type="mesh" mesh="rope_left" material="m_rope" pos="0 0 0" contype="0" conaffinity="0" group="2" />
+      <geom name="v_rope_right" type="mesh" mesh="rope_right" material="m_rope" pos="0 0 0" contype="0" conaffinity="0" group="2" />
+      <geom name="c_front_wall" type="box" pos="0 -0.09375 0.16" size="0.11 0.00125 0.16" group="3" rgba=".25 .8 .3 0" friction=".65 .01 .001" condim="4" solref=".008 1" solimp=".9 .95 .001" margin=".0001" />
+      <geom name="c_back_wall" type="box" pos="0 0.09375 0.16" size="0.11 0.00125 0.16" group="3" rgba=".25 .8 .3 0" friction=".65 .01 .001" condim="4" solref=".008 1" solimp=".9 .95 .001" margin=".0001" />
+      <geom name="c_left_wall" type="box" pos="-0.10875 0 0.16" size="0.00125 0.0925 0.16" group="3" rgba=".25 .8 .3 0" friction=".65 .01 .001" condim="4" solref=".008 1" solimp=".9 .95 .001" margin=".0001" />
+      <geom name="c_right_wall" type="box" pos="0.10875 0 0.16" size="0.00125 0.0925 0.16" group="3" rgba=".25 .8 .3 0" friction=".65 .01 .001" condim="4" solref=".008 1" solimp=".9 .95 .001" margin=".0001" />
+      <geom name="c_bottom" type="box" pos="0 0 0.00125" size="0.1075 0.0925 0.00125" group="3" rgba=".25 .8 .3 0" friction=".65 .01 .001" condim="4" solref=".008 1" solimp=".9 .95 .001" margin=".0001" />
+      <body name="lid" pos="0 -0.095 0.32425">
+        <inertial pos="0 0.095 0" mass="0.016" diaginertia="4.8266667e-05 6.4666667e-05 0.00011266667" />
+        <joint name="lid_hinge" type="hinge" axis="1 0 0" range="0 125" limited="true" damping=".012" frictionloss=".0015" armature=".000002" />
+        <geom name="v_lid" type="mesh" mesh="lid" material="m_box_top" pos="0 0 0" contype="0" conaffinity="0" group="2" />
+        <geom name="v_lid_inside" type="mesh" mesh="lid_inside" material="m_paper_inner" pos="0 0 0" contype="0" conaffinity="0" group="2" />
+        <geom name="v_tuck_tab" type="mesh" mesh="tuck_tab" material="m_box_side" pos="0 0 0" contype="0" conaffinity="0" group="2" />
+        <geom name="v_tuck_tab_inside" type="mesh" mesh="tuck_tab_inside" material="m_paper_inner" pos="0 0 0" contype="0" conaffinity="0" group="2" />
+        <geom name="c_lid_lid" type="box" pos="0 0.095 0" size="0.11 0.095 0.00125" group="3" rgba=".25 .8 .3 0" friction=".65 .01 .001" condim="4" solref=".008 1" solimp=".9 .95 .001" margin=".0001" />
+        <geom name="c_lid_tab" type="box" pos="0 0.1925 -0.009" size="0.036 0.00125 0.009" group="3" rgba=".25 .8 .3 0" friction=".65 .01 .001" condim="4" solref=".008 1" solimp=".9 .95 .001" margin=".0001" />
+      </body>
+      <body name="flap_left" pos="-0.1075 0 0.31775">
+        <inertial pos="0.0335 0 0" mass="0.006" diaginertia="1.80905e-05 2.285e-06 2.02945e-05" />
+        <joint name="flap_l_hinge" type="hinge" axis="0 -1 0" range="0 110" limited="true" damping=".012" frictionloss=".0015" armature=".000002" />
+        <geom name="v_flap_left" type="mesh" mesh="flap_left" material="m_box_top" pos="0 0 0" contype="0" conaffinity="0" group="2" />
+        <geom name="v_flap_left_inside" type="mesh" mesh="flap_left_inside" material="m_paper_inner" pos="0 0 0" contype="0" conaffinity="0" group="2" />
+        <geom name="c_flap_l_left_flap" type="box" pos="0.0335 0 0" size="0.0335 0.0825 0.00125" group="3" rgba=".25 .8 .3 0" friction=".65 .01 .001" condim="4" solref=".008 1" solimp=".9 .95 .001" margin=".0001" />
+      </body>
+      <body name="flap_right" pos="0.1075 0 0.31775">
+        <inertial pos="-0.0335 0 0" mass="0.006" diaginertia="1.80905e-05 2.285e-06 2.02945e-05" />
+        <joint name="flap_r_hinge" type="hinge" axis="0 1 0" range="0 110" limited="true" damping=".012" frictionloss=".0015" armature=".000002" />
+        <geom name="v_flap_right" type="mesh" mesh="flap_right" material="m_box_top" pos="0 0 0" contype="0" conaffinity="0" group="2" />
+        <geom name="v_flap_right_inside" type="mesh" mesh="flap_right_inside" material="m_paper_inner" pos="0 0 0" contype="0" conaffinity="0" group="2" />
+        <geom name="c_flap_r_right_flap" type="box" pos="-0.0335 0 0" size="0.0335 0.0825 0.00125" group="3" rgba=".25 .8 .3 0" friction=".65 .01 .001" condim="4" solref=".008 1" solimp=".9 .95 .001" margin=".0001" />
+      </body>
+      <geom name="v_window" type="box" pos="0 -.0944 .205" size=".074 .00005 .082" material="m_window" contype="0" conaffinity="0" group="2" />
+    </body>
+    </worldbody>
+  <actuator>
+    <position name="lid_servo" joint="lid_hinge" kp=".35" kv=".035" ctrlrange="0 2.18166" forcerange="-.15 .15" />
+    <position name="left_flap_servo" joint="flap_l_hinge" kp=".35" kv=".035" ctrlrange="0 1.91986" forcerange="-.15 .15" />
+    <position name="right_flap_servo" joint="flap_r_hinge" kp=".35" kv=".035" ctrlrange="0 1.91986" forcerange="-.15 .15" />
+  </actuator>
+</mujoco>
