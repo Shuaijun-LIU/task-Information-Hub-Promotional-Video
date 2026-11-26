@@ -1,0 +1,39 @@
+{
+  "name": "piper-assembly1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite --port 3000",
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "build:pages": "vite build --base=/task-Information-Hub-Promotional-Video/",
+    "verify:browser": "node scripts/verify-piper-browser.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.5.0",
+    "leva": "^0.10.1",
+    "mujoco-js": "^0.0.7",
+    "mujoco-react": "^8.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.0.6",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.6",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.170.0",
+    "@vitejs/plugin-react": "^5.0.4",
+    "playwright": "^1.59.1",
+    "three-mesh-bvh": "0.8.3",
+    "typescript": "^5.7.2",
+    "vite": "^7.1.7"
+  }
+}
