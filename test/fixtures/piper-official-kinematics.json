@@ -1,0 +1,138 @@
+{
+  "source": "https://github.com/agilexrobotics/piper_ros/blob/ac41fcbcdda598f01b51cf6175ed9a24d0dacadc/src/piper_description/urdf/piper_description.urdf",
+  "zeroSource": "https://github.com/agilexrobotics/piper_ros/blob/ac41fcbcdda598f01b51cf6175ed9a24d0dacadc/src/piper_moveit/piper_with_gripper_moveit/config/piper_description.srdf",
+  "joints": [
+    {
+      "name": "joint1",
+      "origin": [
+        0.0,
+        0.0,
+        0.123
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "range": [
+        -2.618,
+        2.618
+      ]
+    },
+    {
+      "name": "joint2",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy": [
+        1.5708,
+        -0.1359,
+        -3.1416
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "range": [
+        0.0,
+        3.14
+      ]
+    },
+    {
+      "name": "joint3",
+      "origin": [
+        0.28503,
+        0.0,
+        0.0
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        -1.7939
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "range": [
+        -2.967,
+        0.0
+      ]
+    },
+    {
+      "name": "joint4",
+      "origin": [
+        -0.021984,
+        -0.25075,
+        0.0
+      ],
+      "rpy": [
+        1.5708,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "range": [
+        -1.745,
+        1.745
+      ]
+    },
+    {
+      "name": "joint5",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy": [
+        -1.5708,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "range": [
+        -1.22,
+        1.22
+      ]
+    },
+    {
+      "name": "joint6",
+      "origin": [
+        8.8259e-05,
+        -0.091,
+        0.0
+      ],
+      "rpy": [
+        1.5708,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "range": [
+        -2.0944,
+        2.0944
+      ]
+    }
+  ]
+}

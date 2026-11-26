@@ -54,6 +54,7 @@ export function useSelectedIkController(
   const siteIdRef = useRef(-1);
   const qposAddressesRef = useRef<number[]>([]);
   const actuatorIndicesRef = useRef<number[]>([]);
+  const jointRangesRef = useRef<Array<[number, number]> | undefined>(undefined);
   const [resolvedSiteName, setResolvedSiteName] = useState<string | null>(null);
 
   const syncTargetToSiteApi = useCallback(() => {
@@ -67,6 +68,7 @@ export function useSelectedIkController(
     siteIdRef.current = -1;
     qposAddressesRef.current = [];
     actuatorIndicesRef.current = [];
+    jointRangesRef.current = undefined;
     setResolvedSiteName(null);
 
     if (simulation.status !== 'ready' || !target.ik) return;
@@ -87,6 +89,12 @@ export function useSelectedIkController(
     siteIdRef.current = siteId;
     qposAddressesRef.current = qposAddresses;
     actuatorIndicesRef.current = [...target.ik.actuatorIndices];
+    if (target.ik.enforceJointLimits) {
+      jointRangesRef.current = target.ik.jointNames.map((name) => {
+        const jointId = findJointByName(model, name);
+        return [model.jnt_range[jointId * 2], model.jnt_range[jointId * 2 + 1]];
+      });
+    }
     syncTargetToSite(data, siteId, ikTargetRef.current);
     setResolvedSiteName(target.ik.siteName);
   }, [simulation.status, simulation.mjModelRef, simulation.mjDataRef, target]);
@@ -128,6 +136,7 @@ export function useSelectedIkController(
       currentQ,
       targetPosition: ikTargetRef.current.position,
       targetQuaternion: ikTargetRef.current.quaternion,
+      jointRanges: jointRangesRef.current,
     });
     if (!solution) return;
     for (let index = 0; index < solution.length; index += 1) {
@@ -163,6 +172,7 @@ export function useSelectedIkController(
       currentQ,
       targetPosition: position,
       targetQuaternion: quaternion,
+      jointRanges: jointRangesRef.current,
     });
   }, [mujoco, simulation]);
 

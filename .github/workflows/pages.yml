@@ -1,4 +1,4 @@
-name: Deploy Piper Assembly1
+name: Deploy PiPER Scenes
 
 on:
   push:

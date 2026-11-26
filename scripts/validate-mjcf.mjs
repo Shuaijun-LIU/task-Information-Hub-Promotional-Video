@@ -4,10 +4,14 @@ import { dirname, join, relative } from 'node:path';
 import loadMujoco from 'mujoco-js';
 
 import { PIPER_ASSEMBLY1_LAYOUT } from '../src/piperAssemblyLayout.js';
+import { PIPER_TABLE_LAYOUT } from '../src/piperTableLayout.js';
 
-const sceneKey = 'piperAssembly1';
-const assetDirectory = 'public/assets/piper-assembly1';
-const definition = { layout: PIPER_ASSEMBLY1_LAYOUT, sceneFile: 'scene.xml' };
+const sceneKey = process.argv[2] ?? 'piperAssembly1';
+if (!['piperAssembly1', 'piperTable'].includes(sceneKey)) throw new Error(`Unknown scene: ${sceneKey}`);
+const assetDirectory = sceneKey === 'piperTable' ? 'public/assets' : 'public/assets/piper-assembly1';
+const definition = sceneKey === 'piperTable'
+  ? { layout: PIPER_TABLE_LAYOUT, sceneFile: 'piper-table/scene.xml' }
+  : { layout: PIPER_ASSEMBLY1_LAYOUT, sceneFile: 'scene.xml' };
 
 const mujoco = await loadMujoco({ printErr: (message) => console.error(`MuJoCo: ${message}`) });
 try {

@@ -1,6 +1,6 @@
-# Piper Assembly1
+# PiPER Scenes
 
-[Open the simulation](https://shuaijun-liu.github.io/task-Information-Hub-Promotional-Video/)
+[Scene 1 — Piper Assembly1](https://shuaijun-liu.github.io/task-Information-Hub-Promotional-Video/) · [Scene 2 — Green Corner Table](https://shuaijun-liu.github.io/task-Information-Hub-Promotional-Video/scene2/)
 
 A standalone extraction of **Piper Assembly1** from
 [web-robot-example-0](https://github.com/Shuaijun-LIU/web-robot-example-0/tree/f36aaca).
@@ -9,6 +9,18 @@ The page opens directly into the four-arm AgileX PiPER assembly workcell.
 The original robot geometry, physics, native coupled grippers, home poses,
 0.78 m installation ring, frame, cross-member, mounting plate, fasteners,
 screwdriver, powered driver, hammer, and handover station are preserved.
+
+## Scene 2 — Green Corner Table
+
+Four PiPER arms sit at the four corners of a dark-green square table. The
+original assembly objects are removed from this scene. It opens in the
+manufacturer's folded zero pose, with corrected joint limits and frame
+calibration, bounded IK, and a black/gunmetal material palette based on
+manufacturer photographs. Controls are shared with Scene 1.
+
+[Model sources, joint audit and color reference](docs/piper-scene2-model-audit.md).
+Use `npm run verify:scene2` with the preview server running, or set `SCENE_URL`
+to the deployed Scene 2 URL.
 
 ## Controls
 

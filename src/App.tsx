@@ -158,6 +158,17 @@ function SceneChildren({ target, resetGeneration, showGizmo, onReset, controller
         if (id < 0) throw new Error(`Could not resolve diagnostic joint: ${name}`);
         return [name, data.qpos[model.jnt_qposadr[id]]];
       })),
+      getJointSettings: (names: string[]) => names.map((name) => {
+        const id = findJointByName(model, name);
+        if (id < 0) throw new Error(`Could not resolve diagnostic joint: ${name}`);
+        return {
+          name,
+          axis: Array.from(model.jnt_axis.slice(id * 3, id * 3 + 3)),
+          range: Array.from(model.jnt_range.slice(id * 2, id * 2 + 2)),
+          reference: model.qpos0[model.jnt_qposadr[id]],
+          position: data.qpos[model.jnt_qposadr[id]],
+        };
+      }),
       getContacts: () => consumeMujocoContacts(data.contact, data.ncon).map((contact) => {
         const body1 = model.geom_bodyid[contact.geom1];
         const body2 = model.geom_bodyid[contact.geom2];
@@ -259,11 +270,12 @@ export function App() {
         <Debug showSites={debug.sites} showJoints={debug.joints} />
       </group>
       <Environment files={`${import.meta.env.BASE_URL}assets/environment/st_fagans_interior_1k.hdr`}
-        background backgroundBlurriness={1} backgroundIntensity={0.6} environmentIntensity={0.5} />
+        background={scene.key !== 'piperTable'} backgroundBlurriness={1} backgroundIntensity={0.6} environmentIntensity={0.5} />
+      {scene.key === 'piperTable' && <color attach="background" args={['#e4e8e5']} />}
       <ambientLight intensity={0.4} />
       <directionalLight position={[2, -2, 5]} intensity={1.5} castShadow />
       <directionalLight position={[-1, 1, 3]} intensity={0.3} />
-      <gridHelper args={[4, 40, '#64748b', '#94a3b8']} rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.001]} />
+      {scene.key !== 'piperTable' && <gridHelper args={[4, 40, '#64748b', '#94a3b8']} rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.001]} />}
       <Stats parent={statsParent} showPanel={0} />
       <Stats parent={statsParent} showPanel={1} />
       <Stats parent={statsParent} showPanel={2} />

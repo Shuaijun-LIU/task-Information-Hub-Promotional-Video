@@ -55,6 +55,14 @@ test('joint-limit fitting preserves an equivalent revolute pose before clamping'
   assert.equal(fitJointAngleToRange(8, -1, 1), 1);
 });
 
+test('bounded IK also clamps an initial physics state just outside the soft joint stop', () => {
+  const data = { qpos: new Float64Array([-0.001]), site_xpos: new Float64Array(3), site_xmat: new Float64Array([1, 0, 0, 0, 1, 0, 0, 0, 1]) };
+  const mujoco = { mj_forward: (_model, state) => { state.site_xpos[0] = state.qpos[0]; } };
+  const result = solveSelectedIk({ mujoco, model: {}, data, siteId: 0, qposAddresses: [0], currentQ: [-0.001], targetPosition: new THREE.Vector3(-1, 0, 0), targetQuaternion: new THREE.Quaternion(), jointRanges: [[0, 1]] });
+  assert.ok(result[0] >= 0 && result[0] <= 1);
+  assert.equal(data.qpos[0], -0.001, 'the IK calculation restores the physical state');
+});
+
 test('selected IK perturbs the selected qpos address and restores the full model state', async () => {
   const mujoco = await loadMujoco();
   try { mujoco.FS.mkdir('/working'); } catch { /* reused module */ }

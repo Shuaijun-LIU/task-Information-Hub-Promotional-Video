@@ -131,7 +131,9 @@ export function solveSelectedIk({
   const jointCount = qposAddresses.length;
   const savedQpos = new Float64Array(data.qpos);
   const targetRotation = quaternionToMatrix(targetQuaternion);
-  const joints = new Float64Array(currentQ);
+  const joints = new Float64Array(currentQ.map((value, index) => jointRanges
+    ? Math.max(jointRanges[index][0], Math.min(jointRanges[index][1], value))
+    : value));
   const jacobian = new Float64Array(6 * jointCount);
   const basePosition = new Float64Array(3);
   const baseRotation = new Float64Array(9);

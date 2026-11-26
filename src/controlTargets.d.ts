@@ -2,6 +2,7 @@ export interface IkTargetDefinition {
   siteName: string;
   jointNames: string[];
   actuatorIndices: number[];
+  enforceJointLimits?: boolean;
 }
 
 export interface PlanarMobilityDefinition {
@@ -16,6 +17,7 @@ export interface GripperControlDefinition {
   actuator: string;
   openValue: number;
   closedValue: number;
+  eventDriven?: boolean;
 }
 
 export interface ControlTarget {

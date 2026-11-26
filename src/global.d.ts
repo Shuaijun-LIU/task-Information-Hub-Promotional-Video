@@ -14,6 +14,7 @@ declare global {
       getSiteOrientations(names: string[]): Record<string, number[]>;
       getBodyOrientations(names: string[]): Record<string, [number, number, number, number]>;
       getJointPositions(names: string[]): Record<string, number>;
+      getJointSettings(names: string[]): Array<{ name: string; axis: number[]; range: number[]; reference: number; position: number }>;
       getContacts(): Array<{
         geom1: number;
         geom2: number;
