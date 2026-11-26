@@ -1,12 +1,12 @@
 export function GitHubLink() {
   return (
     <a
+      className="github-link"
       href="https://github.com/Shuaijun-LIU/task-Information-Hub-Promotional-Video"
       target="_blank"
       rel="noopener noreferrer"
       style={{
         position: 'fixed',
-        bottom: 16,
         right: 16,
         zIndex: 50,
         color: '#475569',

@@ -24,6 +24,7 @@ to the deployed Scene 2 URL.
 
 ## Controls
 
+- **Scene switcher:** use the two scene tabs at the top of either page (bottom on smaller screens). The active scene is highlighted.
 - **Control target:** select Arm 1–4. Each arm has independent controls.
 - **Drag the IK gizmo:** move or rotate the selected arm's end effector.
 - **V:** toggle the selected gripper.

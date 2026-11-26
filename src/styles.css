@@ -1,3 +1,43 @@
+.scene-switcher {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1100;
+  display: flex;
+  gap: 6px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  border: 1px solid rgb(148 163 184 / 24%);
+  border-radius: 12px;
+  background: rgb(24 31 34 / 94%);
+  box-shadow: 0 3px 14px #0002;
+  backdrop-filter: blur(8px);
+  font: 500 13px/1.4 system-ui, sans-serif;
+}
+
+.scene-switcher a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #d3ddd8;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 120ms, color 120ms;
+}
+
+.scene-switcher a:hover { background: #37443f; color: #fff; }
+.scene-switcher a[aria-current="page"] { background: #285f49; border-color: #5a947a; color: #fff; }
+.scene-switcher a:focus-visible { outline: 2px solid #b0dec6; outline-offset: 2px; }
+
+.github-link { bottom: 16px; }
+
 .performance-stats {
   position: fixed;
   top: 0.75rem;
@@ -60,4 +100,9 @@
 
 .keyboard-help__line {
   white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .scene-switcher { top: auto; bottom: 12px; }
+  .keyboard-help, .github-link { bottom: 80px; }
 }

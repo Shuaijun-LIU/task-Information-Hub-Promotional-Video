@@ -10,6 +10,7 @@ import {
 import type { IkContextValue, MujocoModel, MujocoSimAPI } from 'mujoco-react';
 import { consumeMujocoContacts } from './mujocoContact.js';
 import { scene } from './configs';
+import { SceneSwitcher } from './SceneSwitcher';
 import type { ControlTarget } from './controlTargets.js';
 import { IndustrialArmController } from './controllers/IndustrialArmController';
 import { useSelectedIkController } from './controllers/useSelectedIkController';
@@ -255,6 +256,7 @@ export function App() {
   }, []);
 
   return <MujocoProvider>
+    <SceneSwitcher />
     <Leva theme={{ sizes: { rootWidth: '320px', controlWidth: '185px' } }} />
     <MujocoCanvas ref={apiRef} config={scene.config} onReady={onReady} onError={onError}
       camera={{ position: scene.camera.position, up: [0, 0, 1], fov: scene.camera.fov, near: 0.01, far: 100 }}
