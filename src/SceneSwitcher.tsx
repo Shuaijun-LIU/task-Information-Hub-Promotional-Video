@@ -1,13 +1,13 @@
 import { scene } from './configs';
 
 const scenes = [
-  { key: 'piperAssembly1', label: '场景 1 · 装配工作台', path: '' },
-  { key: 'piperTable', label: '场景 2 · 墨绿方桌', path: 'scene2/' },
+  { key: 'piperAssembly1', label: 'Scene 1 · Assembly', path: '' },
+  { key: 'piperTable', label: 'Scene 2 · Green Table', path: 'scene2/' },
 ];
 
 export function SceneSwitcher() {
   return (
-    <nav className="scene-switcher" aria-label="场景切换">
+    <nav className="scene-switcher" aria-label="Scene switcher">
       {scenes.map(({ key, label, path }) => (
         <a
           key={key}
