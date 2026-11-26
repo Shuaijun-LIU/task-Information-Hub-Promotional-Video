@@ -19,15 +19,15 @@
     </default>
   </default>
   <asset>
-    <material name="gray_mat" rgba=".12 .13 .14 1" specular=".25" shininess=".2" />
+    <material name="gray_mat" rgba=".035 .04 .045 1" specular=".25" shininess=".2" />
     <material name="light_gray_mat" rgba=".09 .10 .11 1" specular=".25" shininess=".2" />
-    <material name="light_medium_gray_mat" rgba=".16 .17 .18 1" specular=".25" shininess=".2" />
+    <material name="light_medium_gray_mat" rgba=".05 .055 .06 1" specular=".25" shininess=".2" />
     <material name="dark_gray_mat" rgba=".022 .024 .027 1" specular=".25" shininess=".2" />
     <material name="darker_gray_mat" rgba=".035 .038 .042 1" specular=".25" shininess=".2" />
     <material name="white_mat" rgba=".76 .78 .79 1" specular=".25" shininess=".2" />
     <material name="red_mat" rgba=".62 .035 .045 1" specular=".25" shininess=".2" />
     <material name="black_mat" rgba=".012 .014 .017 1" specular=".25" shininess=".2" />
-    <material name="light_blue" rgba=".12 .13 .14 1" specular=".25" shininess=".2" />
+    <material name="light_blue" rgba=".035 .04 .045 1" specular=".25" shininess=".2" />
     <mesh file="link2_0.obj" />
     <mesh file="link2_1.obj" />
     <mesh file="link2_2.obj" />
