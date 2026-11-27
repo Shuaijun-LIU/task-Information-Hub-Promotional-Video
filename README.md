@@ -25,6 +25,23 @@ lid, and close/reseat it in reverse order. Close views show the reconstructed
 closure and articulated braided handles. Both objects support physical dragging;
 reset restores the packed state. [Asset details](public/assets/red-birdie/README.md).
 
+Select **Play four-arm unboxing** for the staged motion replay. Arms 1 and 3
+brace the carton, Arm 4 opens it, and Arm 2 lifts the plush by its crest. After
+the empty lid closes, Arms 1, 3 and 4 receive the plush on open fingers. Arm 2
+releases the crest and joins from below for the final lift over the table center.
+Pause, scrub, step between stages, or disable the follow camera to orbit freely.
+**Exit demo** returns to the folded home pose and the packed carton.
+
+The playback uses joint-limited MuJoCo inverse kinematics and scripted carton
+and grasp poses. Starting at the handoff, the recorded plush pose comes from
+gravity and contact with the prescribed fingertip motion. This is a motion
+replay with a simulated support phase. The two-sided brace and crest pickup
+are choreographed. Rebuild the trajectory on CPU with:
+
+```bash
+uv run --with 'mujoco==3.3.7' --with scipy python scripts/plan-red-birdie-demo.py
+```
+
 [Model sources, joint audit and color reference](docs/piper-scene2-model-audit.md).
 Use `npm run verify:scene2` with the preview server running, or set `SCENE_URL`
 to the deployed Scene 2 URL.

@@ -13,6 +13,7 @@ import { scene } from './configs';
 import { SceneSwitcher } from './SceneSwitcher';
 import { TablePresentation } from './TablePresentation';
 import { RedBirdieControls } from './RedBirdieControls';
+import { FourArmDemo } from './FourArmDemo';
 import type { ControlTarget } from './controlTargets.js';
 import { IndustrialArmController } from './controllers/IndustrialArmController';
 import { useSelectedIkController } from './controllers/useSelectedIkController';
@@ -76,12 +77,13 @@ function modelName(model: MujocoModel, address: number) {
 }
 
 /** The original PiPER IK, gripper controls, and inspection diagnostics. */
-function SceneChildren({ target, resetGeneration, showGizmo, onReset, controllerRef }: {
+function SceneChildren({ target, resetGeneration, showGizmo, onReset, controllerRef, demoActive }: {
   target: ControlTarget;
   resetGeneration: number;
   showGizmo: boolean;
   onReset: () => void;
   controllerRef: MutableRefObject<IkContextValue | null>;
+  demoActive: boolean;
 }) {
   const simulation = useMujoco();
   const { camera, controls: viewControls } = useThree();
@@ -205,7 +207,7 @@ function SceneChildren({ target, resetGeneration, showGizmo, onReset, controller
     {ik && showGizmo && <group userData={{ sensorOverlay: true }}>
       <IkGizmo key={`gizmo-${target.key}`} controller={ik} siteName={target.ik?.siteName} scale={scene.gizmoScale} />
     </group>}
-    <IndustrialArmController key={`industrial-${target.key}`} target={target} />
+    <IndustrialArmController key={`industrial-${target.key}`} target={target} enabled={!demoActive} />
   </>;
 }
 
@@ -213,6 +215,7 @@ export function App() {
   const apiRef = useRef<MujocoSimAPI>(null);
   const controllerRef = useRef<IkContextValue | null>(null);
   const [resetGeneration, setResetGeneration] = useState(0);
+  const [demoActive, setDemoActive] = useState(false);
   const performanceStatsRef = useRef<HTMLDivElement>(null!);
   const statsParent = performanceStatsRef as unknown as RefObject<HTMLElement>;
   const { controlTarget: targetKey } = useControls({
@@ -228,7 +231,14 @@ export function App() {
     controllerRef.current?.setIkEnabled(false);
     apiRef.current?.reset();
     controllerRef.current?.syncTargetToSite();
+    setDemoActive(false);
     setResetGeneration((generation) => generation + 1);
+  }, []);
+  const startDemo = useCallback(() => {
+    controllerRef.current?.setIkEnabled(false);
+    apiRef.current?.reset();
+    setResetGeneration((generation) => generation + 1);
+    setDemoActive(true);
   }, []);
   const sim = useControls('Simulation', {
     paused: false,
@@ -240,6 +250,7 @@ export function App() {
   const debug = useControls('Debug', { contacts: false, sites: false, joints: false });
   useEffect(() => {
     document.documentElement.dataset.sceneKey = scene.key;
+    document.body.classList.toggle('scene-with-unboxing', scene.key === 'piperTable');
     if (!document.documentElement.dataset.sceneStatus) document.documentElement.dataset.sceneStatus = 'loading';
   }, []);
   const onReady = useCallback((api: MujocoSimAPI) => {
@@ -259,17 +270,19 @@ export function App() {
 
   return <MujocoProvider>
     <SceneSwitcher />
-    <Leva theme={{ sizes: { rootWidth: '320px', controlWidth: '185px' } }} />
+    <Leva hidden={demoActive} theme={{ sizes: { rootWidth: '320px', controlWidth: '185px' } }} />
     <MujocoCanvas ref={apiRef} config={scene.config} onReady={onReady} onError={onError}
       camera={{ position: scene.camera.position, up: [0, 0, 1], fov: scene.camera.fov, near: 0.01, far: 100 }}
-      paused={sim.paused} speed={sim.speed} shadows style={{ width: '100%', height: '100%' }}>
+      paused={sim.paused || demoActive} speed={sim.speed} shadows style={{ width: '100%', height: '100%' }}>
       <OrbitControls enableDamping dampingFactor={0.1} target={scene.orbitTarget} makeDefault />
       <LoadingOverlay />
       <GravityCompensation enabled={sim.gravityCompensation} />
-      <SceneChildren target={target} resetGeneration={resetGeneration} showGizmo={sim.gizmo} onReset={reset} controllerRef={controllerRef} />
+      <SceneChildren target={target} resetGeneration={resetGeneration} showGizmo={sim.gizmo && !demoActive}
+        onReset={reset} controllerRef={controllerRef} demoActive={demoActive} />
       <ClickSelectOverlay />
-      <DragInteraction />
+      {!demoActive && <DragInteraction />}
       {scene.key === 'piperTable' && <RedBirdieControls resetGeneration={resetGeneration} />}
+      {scene.key === 'piperTable' && <FourArmDemo active={demoActive} onStart={startDemo} onExit={reset} />}
       <group userData={{ sensorOverlay: true }}>
         <ContactMarkers visible={debug.contacts} />
         <Debug showSites={debug.sites} showJoints={debug.joints} />
@@ -289,11 +302,11 @@ export function App() {
       <Stats parent={statsParent} showPanel={1} />
       <Stats parent={statsParent} showPanel={2} />
     </MujocoCanvas>
-    <div ref={performanceStatsRef} className="performance-stats"
+    <div ref={performanceStatsRef} className="performance-stats" style={demoActive ? { display: 'none' } : undefined}
       aria-label="Performance statistics: frames per second, frame time, and memory">
       <span className="performance-stats__label">Scene performance</span>
     </div>
-    <KeyboardHelp robotKey={scene.controlFamily} controlTargetLabel={target.label} />
+    {!demoActive && <KeyboardHelp robotKey={scene.controlFamily} controlTargetLabel={target.label} />}
     <GitHubLink />
   </MujocoProvider>;
 }

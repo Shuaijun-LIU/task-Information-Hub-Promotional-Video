@@ -34,10 +34,10 @@
       <geom name="table_apron_west" type="box" pos="-.49 0 .70" size=".020 .49 .030" material="table_silver"/>
       <geom name="table_apron_east" type="box" pos=".49 0 .70" size=".020 .49 .030" material="table_silver"/>
     </body>
-    <frame pos="-0.43 -0.43 .892" euler="0 0 45"><attach model="piper_model" body="base_link" prefix="r0_"/></frame>
-    <frame pos="0.43 -0.43 .892" euler="0 0 135"><attach model="piper_model" body="base_link" prefix="r1_"/></frame>
-    <frame pos="0.43 0.43 .892" euler="0 0 225"><attach model="piper_model" body="base_link" prefix="r2_"/></frame>
-    <frame pos="-0.43 0.43 .892" euler="0 0 315"><attach model="piper_model" body="base_link" prefix="r3_"/></frame>
+    <frame pos="-0.35 -0.35 .892" euler="0 0 45"><attach model="piper_model" body="base_link" prefix="r0_"/></frame>
+    <frame pos="0.35 -0.35 .892" euler="0 0 135"><attach model="piper_model" body="base_link" prefix="r1_"/></frame>
+    <frame pos="0.35 0.35 .892" euler="0 0 225"><attach model="piper_model" body="base_link" prefix="r2_"/></frame>
+    <frame pos="-0.35 0.35 .892" euler="0 0 315"><attach model="piper_model" body="base_link" prefix="r3_"/></frame>
     <frame pos="0 .01 .8922" euler="0 0 15"><attach model="red_birdie_box" body="box" prefix="package_"/></frame>
     <frame pos="0 .01 .8922" euler="0 0 15"><attach model="red_birdie_plush" body="plush" prefix="toy_"/></frame>
   </worldbody>

@@ -6,7 +6,7 @@ Scene 2 contains four independent AgileX PiPER arms and a compact workbench on t
 1.2 × 1.2 m, with a dark-green top and silver-gray frame, legs and feet.
 The original floor inset is 0.112 m above world zero; the 0.78 m table
 therefore has a 0.892 m world-space top surface. Mount centers are
-`(±0.43, ±0.43, 0.892)` m. Each arm's forward direction points toward the
+`(±0.35, ±0.35, 0.892)` m. Each arm's forward direction points toward the
 table center. The arm group starts at `[0, 0, 0, 0, 0, 0]`, with closed grippers.
 
 This is the folded, nearly parallel upper-arm/forearm pose shown in the
