@@ -10,6 +10,7 @@ type Status = 'ready' | 'playing' | 'paused' | 'complete';
 
 const cameraWide = new Vector3(1.10, -1.65, 2.10);
 const cameraOpen = new Vector3(1.08, 1.42, 2.12);
+const cameraTransfer = new Vector3(-.48, -1.64, 1.79);
 const cameraLift = new Vector3(.87, -1.62, 1.73);
 const cameraPosition = new Vector3();
 type Orbit = { target: Vector3; update: () => void };
@@ -125,12 +126,16 @@ export function FourArmDemo({
       const radius = (a: Vector3) => Math.hypot(a.x, a.y);
       const turnToRear = blend(1.25, replay.stages[1].start + 1.8);
       const turnToFront = blend(replay.stages[2].start - 1.3, replay.stages[2].start + 2.0);
+      const turnToLift = blend(replay.stages[5].start + .55, replay.stages[6].start + .9);
       const yaw = angle(cameraWide) + (angle(cameraOpen) - angle(cameraWide)) * turnToRear
-        + (angle(cameraLift) - angle(cameraOpen)) * turnToFront;
+        + (angle(cameraTransfer) - angle(cameraOpen)) * turnToFront
+        + (angle(cameraLift) - angle(cameraTransfer)) * turnToLift;
       const r = radius(cameraWide) + (radius(cameraOpen) - radius(cameraWide)) * turnToRear
-        + (radius(cameraLift) - radius(cameraOpen)) * turnToFront;
+        + (radius(cameraTransfer) - radius(cameraOpen)) * turnToFront
+        + (radius(cameraLift) - radius(cameraTransfer)) * turnToLift;
       const z = cameraWide.z + (cameraOpen.z - cameraWide.z) * turnToRear
-        + (cameraLift.z - cameraOpen.z) * turnToFront;
+        + (cameraTransfer.z - cameraOpen.z) * turnToFront
+        + (cameraLift.z - cameraTransfer.z) * turnToLift;
       cameraPosition.set(r * Math.cos(yaw), r * Math.sin(yaw), z);
       camera.position.copy(cameraPosition);
       const rising = blend(replay.stages[2].start + 3.3, replay.stages[3].start);
@@ -189,7 +194,7 @@ export function FourArmDemo({
           onClick={() => seek(replay!.stages[stageIndex - 1].start)}>Previous</button>
         <button type="button" disabled={stageIndex >= (replay?.stages.length ?? 1) - 1}
           onClick={() => seek(replay!.stages[stageIndex + 1].start)}>Next</button>
-        <span className="unboxing-time">{Math.floor(shownTime)} / {Math.ceil(duration)} s</span>
+        <span className="unboxing-time">{status === 'complete' ? Math.ceil(duration) : Math.floor(shownTime)} / {Math.ceil(duration)} s</span>
         <label className="unboxing-camera">
           <input type="checkbox" checked={follow} onChange={(event) => {
             setFollow(event.currentTarget.checked);
