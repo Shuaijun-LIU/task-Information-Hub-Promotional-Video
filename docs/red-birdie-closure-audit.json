@@ -1,0 +1,967 @@
+{
+  "reviewedBaselineCommit": "858667019230e908b465effcad0c8e484404f0bf",
+  "scale": 0.9,
+  "comparisons": [
+    {
+      "part": "back",
+      "sameRawMesh": true,
+      "original": {
+        "sha256": "6d3a703465f25fbc1fb2aac252d96ce3b585afbae02f3cca4c77efc994b2ea21",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          2,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            -0.11,
+            0.0925,
+            0.0
+          ],
+          [
+            0.11,
+            0.095,
+            0.32
+          ]
+        ]
+      },
+      "current": {
+        "sha256": "6d3a703465f25fbc1fb2aac252d96ce3b585afbae02f3cca4c77efc994b2ea21",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          2,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            -0.11,
+            0.0925,
+            0.0
+          ],
+          [
+            0.11,
+            0.095,
+            0.32
+          ]
+        ]
+      }
+    },
+    {
+      "part": "back_inside",
+      "sameRawMesh": true,
+      "original": {
+        "sha256": "0dc49cd81d3758f9060c0dbb1037484c9afcbad9ad340a5b76490a54bc14bbe2",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          2,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            -0.11,
+            0.0924,
+            0.0
+          ],
+          [
+            0.11,
+            0.09245,
+            0.32
+          ]
+        ]
+      },
+      "current": {
+        "sha256": "0dc49cd81d3758f9060c0dbb1037484c9afcbad9ad340a5b76490a54bc14bbe2",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          2,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            -0.11,
+            0.0924,
+            0.0
+          ],
+          [
+            0.11,
+            0.09245,
+            0.32
+          ]
+        ]
+      }
+    },
+    {
+      "part": "bottom",
+      "sameRawMesh": true,
+      "original": {
+        "sha256": "8287dd564b90f849c6f6174519bacf3443e213975f1a11a2d5def8bada5bd227",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          2,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            -0.1075,
+            -0.0925,
+            0.0
+          ],
+          [
+            0.1075,
+            0.0925,
+            0.0025
+          ]
+        ]
+      },
+      "current": {
+        "sha256": "8287dd564b90f849c6f6174519bacf3443e213975f1a11a2d5def8bada5bd227",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          2,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            -0.1075,
+            -0.0925,
+            0.0
+          ],
+          [
+            0.1075,
+            0.0925,
+            0.0025
+          ]
+        ]
+      }
+    },
+    {
+      "part": "bottom_inside",
+      "sameRawMesh": true,
+      "original": {
+        "sha256": "82913c8e4e5874576708bb71195379ac03b4d5d42c302e613c8370aca098cc2c",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          2,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            -0.1075,
+            -0.0925,
+            0.00255
+          ],
+          [
+            0.1075,
+            0.0925,
+            0.0026
+          ]
+        ]
+      },
+      "current": {
+        "sha256": "82913c8e4e5874576708bb71195379ac03b4d5d42c302e613c8370aca098cc2c",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          2,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            -0.1075,
+            -0.0925,
+            0.00255
+          ],
+          [
+            0.1075,
+            0.0925,
+            0.0026
+          ]
+        ]
+      }
+    },
+    {
+      "part": "flap_left",
+      "sameRawMesh": true,
+      "original": {
+        "sha256": "02adeb2f06ab853f721a7a9e569b822990ab2f502781571cd8ab04273c14324f",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          4,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            0.0,
+            -0.0885,
+            -0.00125
+          ],
+          [
+            0.067,
+            0.0885,
+            0.00125
+          ]
+        ]
+      },
+      "current": {
+        "sha256": "02adeb2f06ab853f721a7a9e569b822990ab2f502781571cd8ab04273c14324f",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          4,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            0.0,
+            -0.0885,
+            -0.00125
+          ],
+          [
+            0.067,
+            0.0885,
+            0.00125
+          ]
+        ]
+      }
+    },
+    {
+      "part": "flap_left_inside",
+      "sameRawMesh": true,
+      "original": {
+        "sha256": "c3cdb00304bed94ef8d1d927f0624554d4d01083386f821973b2a2d0dc1f8b56",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          4,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            0.0,
+            -0.0885,
+            -0.00135
+          ],
+          [
+            0.067,
+            0.0885,
+            -0.0013
+          ]
+        ]
+      },
+      "current": {
+        "sha256": "c3cdb00304bed94ef8d1d927f0624554d4d01083386f821973b2a2d0dc1f8b56",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          4,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            0.0,
+            -0.0885,
+            -0.00135
+          ],
+          [
+            0.067,
+            0.0885,
+            -0.0013
+          ]
+        ]
+      }
+    },
+    {
+      "part": "flap_right",
+      "sameRawMesh": true,
+      "original": {
+        "sha256": "a61cdd392080ec8fb978514d164f3826f0e42f29d666ad0b8dc2733f800d929d",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          4,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            -0.067,
+            -0.0885,
+            -0.00125
+          ],
+          [
+            0.0,
+            0.0885,
+            0.00125
+          ]
+        ]
+      },
+      "current": {
+        "sha256": "a61cdd392080ec8fb978514d164f3826f0e42f29d666ad0b8dc2733f800d929d",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          4,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            -0.067,
+            -0.0885,
+            -0.00125
+          ],
+          [
+            0.0,
+            0.0885,
+            0.00125
+          ]
+        ]
+      }
+    },
+    {
+      "part": "flap_right_inside",
+      "sameRawMesh": true,
+      "original": {
+        "sha256": "a7d464bd0b54aa228b8efa40f195623b587f271d61c405c5a4e99d7a7fb302a4",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          4,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            -0.067,
+            -0.0885,
+            -0.00135
+          ],
+          [
+            0.0,
+            0.0885,
+            -0.0013
+          ]
+        ]
+      },
+      "current": {
+        "sha256": "a7d464bd0b54aa228b8efa40f195623b587f271d61c405c5a4e99d7a7fb302a4",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          4,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            -0.067,
+            -0.0885,
+            -0.00135
+          ],
+          [
+            0.0,
+            0.0885,
+            -0.0013
+          ]
+        ]
+      }
+    },
+    {
+      "part": "front",
+      "sameRawMesh": true,
+      "original": {
+        "sha256": "38255bbb9bd97bc561f6e4c9e224c70ce65b03ab75c81eff2eb6cbc7f4727345",
+        "triangles": 176,
+        "uniqueAxisCoordinateCounts": [
+          42,
+          2,
+          42
+        ],
+        "rawBoundsM": [
+          [
+            -0.11,
+            -0.095,
+            0.0
+          ],
+          [
+            0.11,
+            -0.0925,
+            0.32
+          ]
+        ]
+      },
+      "current": {
+        "sha256": "38255bbb9bd97bc561f6e4c9e224c70ce65b03ab75c81eff2eb6cbc7f4727345",
+        "triangles": 176,
+        "uniqueAxisCoordinateCounts": [
+          42,
+          2,
+          42
+        ],
+        "rawBoundsM": [
+          [
+            -0.11,
+            -0.095,
+            0.0
+          ],
+          [
+            0.11,
+            -0.0925,
+            0.32
+          ]
+        ]
+      }
+    },
+    {
+      "part": "front_inside",
+      "sameRawMesh": true,
+      "original": {
+        "sha256": "939f7cb2838825f94a659962f7e4c6a7284942c53f4777dc90a78aafb715f9f7",
+        "triangles": 176,
+        "uniqueAxisCoordinateCounts": [
+          42,
+          2,
+          42
+        ],
+        "rawBoundsM": [
+          [
+            -0.11,
+            -0.09245,
+            0.0
+          ],
+          [
+            0.11,
+            -0.0924,
+            0.32
+          ]
+        ]
+      },
+      "current": {
+        "sha256": "939f7cb2838825f94a659962f7e4c6a7284942c53f4777dc90a78aafb715f9f7",
+        "triangles": 176,
+        "uniqueAxisCoordinateCounts": [
+          42,
+          2,
+          42
+        ],
+        "rawBoundsM": [
+          [
+            -0.11,
+            -0.09245,
+            0.0
+          ],
+          [
+            0.11,
+            -0.0924,
+            0.32
+          ]
+        ]
+      }
+    },
+    {
+      "part": "left",
+      "sameRawMesh": true,
+      "original": {
+        "sha256": "46afb266950bfea7cf6ca84373bbb9811d1c2f9e98b7965d6cbf013c3c98f511",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          2,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            -0.11,
+            -0.0925,
+            0.0
+          ],
+          [
+            -0.1075,
+            0.0925,
+            0.32
+          ]
+        ]
+      },
+      "current": {
+        "sha256": "46afb266950bfea7cf6ca84373bbb9811d1c2f9e98b7965d6cbf013c3c98f511",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          2,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            -0.11,
+            -0.0925,
+            0.0
+          ],
+          [
+            -0.1075,
+            0.0925,
+            0.32
+          ]
+        ]
+      }
+    },
+    {
+      "part": "left_inside",
+      "sameRawMesh": true,
+      "original": {
+        "sha256": "61acd07a2dd807f1153b93287a3300201fb63fc60579b65175cbac200a1d5a82",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          2,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            -0.10745,
+            -0.0925,
+            0.0
+          ],
+          [
+            -0.1074,
+            0.0925,
+            0.32
+          ]
+        ]
+      },
+      "current": {
+        "sha256": "61acd07a2dd807f1153b93287a3300201fb63fc60579b65175cbac200a1d5a82",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          2,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            -0.10745,
+            -0.0925,
+            0.0
+          ],
+          [
+            -0.1074,
+            0.0925,
+            0.32
+          ]
+        ]
+      }
+    },
+    {
+      "part": "lid",
+      "sameRawMesh": true,
+      "original": {
+        "sha256": "6c7a8855a493242a579e50b04c841945fb93743674da30a93b710fc7d39339b8",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          2,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            -0.11,
+            0.0,
+            -0.00125
+          ],
+          [
+            0.11,
+            0.19,
+            0.00125
+          ]
+        ]
+      },
+      "current": {
+        "sha256": "6c7a8855a493242a579e50b04c841945fb93743674da30a93b710fc7d39339b8",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          2,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            -0.11,
+            0.0,
+            -0.00125
+          ],
+          [
+            0.11,
+            0.19,
+            0.00125
+          ]
+        ]
+      }
+    },
+    {
+      "part": "lid_inside",
+      "sameRawMesh": true,
+      "original": {
+        "sha256": "34ce88fcbe9eb8abbc65cb0ae3fc58f88ba36244cd7511682b38c639c36346fa",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          2,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            -0.11,
+            0.0,
+            -0.00135
+          ],
+          [
+            0.11,
+            0.19,
+            -0.0013
+          ]
+        ]
+      },
+      "current": {
+        "sha256": "34ce88fcbe9eb8abbc65cb0ae3fc58f88ba36244cd7511682b38c639c36346fa",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          2,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            -0.11,
+            0.0,
+            -0.00135
+          ],
+          [
+            0.11,
+            0.19,
+            -0.0013
+          ]
+        ]
+      }
+    },
+    {
+      "part": "right",
+      "sameRawMesh": true,
+      "original": {
+        "sha256": "f283b317100bcd11d91f1be20ddb5c96d9eb1aaeeea72eddc0afb3d666ab4775",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          2,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            0.1075,
+            -0.0925,
+            0.0
+          ],
+          [
+            0.11,
+            0.0925,
+            0.32
+          ]
+        ]
+      },
+      "current": {
+        "sha256": "f283b317100bcd11d91f1be20ddb5c96d9eb1aaeeea72eddc0afb3d666ab4775",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          2,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            0.1075,
+            -0.0925,
+            0.0
+          ],
+          [
+            0.11,
+            0.0925,
+            0.32
+          ]
+        ]
+      }
+    },
+    {
+      "part": "right_inside",
+      "sameRawMesh": true,
+      "original": {
+        "sha256": "b07fb626cd2baf98bc619022178c9b3efde80b4cd54e049d18aad4748bf6b035",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          2,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            0.1074,
+            -0.0925,
+            0.0
+          ],
+          [
+            0.10745,
+            0.0925,
+            0.32
+          ]
+        ]
+      },
+      "current": {
+        "sha256": "b07fb626cd2baf98bc619022178c9b3efde80b4cd54e049d18aad4748bf6b035",
+        "triangles": 12,
+        "uniqueAxisCoordinateCounts": [
+          2,
+          2,
+          2
+        ],
+        "rawBoundsM": [
+          [
+            0.1074,
+            -0.0925,
+            0.0
+          ],
+          [
+            0.10745,
+            0.0925,
+            0.32
+          ]
+        ]
+      }
+    },
+    {
+      "part": "rope_left",
+      "sameRawMesh": false,
+      "original": {
+        "sha256": "b9f0503087adeed2c5b3ad80e11b0547815623d3787bff9905c5c63e6a6abad5",
+        "triangles": 1056,
+        "uniqueAxisCoordinateCounts": [
+          240,
+          358,
+          265
+        ],
+        "rawBoundsM": [
+          [
+            -0.13628503,
+            -0.05229909,
+            0.19874298
+          ],
+          [
+            -0.10983641,
+            0.05229909,
+            0.26278031
+          ]
+        ]
+      },
+      "current": {
+        "sha256": "eab27c9f991d296f7285dc65b4389f8777337beeb6b12bac64e593d0db6f3229",
+        "triangles": 2880,
+        "uniqueAxisCoordinateCounts": [
+          1091,
+          1436,
+          876
+        ],
+        "rawBoundsM": [
+          [
+            -0.131766,
+            -0.0508999,
+            0.1993458
+          ],
+          [
+            -0.1103839,
+            0.0508999,
+            0.2630244
+          ]
+        ]
+      }
+    },
+    {
+      "part": "rope_right",
+      "sameRawMesh": false,
+      "original": {
+        "sha256": "8f3ec2b4420187b6d3221d2e0892bde5519679db6fbc613d3bc23a1469763a42",
+        "triangles": 1056,
+        "uniqueAxisCoordinateCounts": [
+          240,
+          358,
+          265
+        ],
+        "rawBoundsM": [
+          [
+            0.10983641,
+            -0.05229909,
+            0.19874298
+          ],
+          [
+            0.13628503,
+            0.05229909,
+            0.26278031
+          ]
+        ]
+      },
+      "current": {
+        "sha256": "57cb1cbf951ec9aa70ae88bd1fb101e40415b6afd5347eccf2bdc0c8a09f65b6",
+        "triangles": 2880,
+        "uniqueAxisCoordinateCounts": [
+          1101,
+          1442,
+          874
+        ],
+        "rawBoundsM": [
+          [
+            0.1107736,
+            -0.0508999,
+            0.1993458
+          ],
+          [
+            0.1317248,
+            0.0508999,
+            0.2632284
+          ]
+        ]
+      }
+    },
+    {
+      "part": "tuck_tab",
+      "sameRawMesh": true,
+      "original": {
+        "sha256": "e94d02a38e6007cd9f05bbc58bef22ee5545c284fd5e78ce0b9fcdedc6868040",
+        "triangles": 20,
+        "uniqueAxisCoordinateCounts": [
+          4,
+          2,
+          3
+        ],
+        "rawBoundsM": [
+          [
+            -0.036,
+            0.19125,
+            -0.018
+          ],
+          [
+            0.036,
+            0.19375,
+            0.0
+          ]
+        ]
+      },
+      "current": {
+        "sha256": "e94d02a38e6007cd9f05bbc58bef22ee5545c284fd5e78ce0b9fcdedc6868040",
+        "triangles": 20,
+        "uniqueAxisCoordinateCounts": [
+          4,
+          2,
+          3
+        ],
+        "rawBoundsM": [
+          [
+            -0.036,
+            0.19125,
+            -0.018
+          ],
+          [
+            0.036,
+            0.19375,
+            0.0
+          ]
+        ]
+      }
+    },
+    {
+      "part": "tuck_tab_inside",
+      "sameRawMesh": true,
+      "original": {
+        "sha256": "9f8f85afb9e11fcdb9b138d127530d9f501e5c7feb57ddb6504a22ec929f2b3d",
+        "triangles": 20,
+        "uniqueAxisCoordinateCounts": [
+          4,
+          2,
+          3
+        ],
+        "rawBoundsM": [
+          [
+            -0.036,
+            0.1938,
+            -0.018
+          ],
+          [
+            0.036,
+            0.19385,
+            0.0
+          ]
+        ]
+      },
+      "current": {
+        "sha256": "9f8f85afb9e11fcdb9b138d127530d9f501e5c7feb57ddb6504a22ec929f2b3d",
+        "triangles": 20,
+        "uniqueAxisCoordinateCounts": [
+          4,
+          2,
+          3
+        ],
+        "rawBoundsM": [
+          [
+            -0.036,
+            0.1938,
+            -0.018
+          ],
+          [
+            0.036,
+            0.19385,
+            0.0
+          ]
+        ]
+      }
+    }
+  ],
+  "closure": {
+    "referencePhotos": [
+      "51261795720039_.pic.jpg",
+      "51271795720040_.pic.jpg"
+    ],
+    "referenceFeatures": [
+      "semicircular thumb notch at the lid edge",
+      "central cut-out at the upper rear wall",
+      "folded paper tongue and visible inner paper edge"
+    ],
+    "lidAndRearAreUncutCuboids": true,
+    "tabIsFixedToLid": true,
+    "separateTabJoint": false,
+    "receivingSlotGeometry": false,
+    "closedTabToRearWallClearanceM": 0.001125,
+    "originalClosedClearanceM": 0.00125,
+    "originalPositionActuators": 0,
+    "currentPositionActuators": 3,
+    "topTextureDirectionCorrectedThisRevision": true,
+    "textureDoesNotReplaceCutGeometry": true,
+    "rearPhotoContainsBakedFoldAndCutoutAppearance": true,
+    "assessment": "Presentation opening is servo-driven. No reconstructed paper interlock, release threshold or insertion task is implemented."
+  },
+  "assessment": {
+    "clearImprovements": [
+      "web texture/UV support",
+      "multi-angle eye and belly geometry",
+      "braided visual handles",
+      "stable separate task objects and tested reset"
+    ],
+    "inheritedCapabilities": [
+      "the supplied scene.xml already had separate box and plush free bodies",
+      "the prototype already had lid and two flap hinges"
+    ],
+    "notEstablished": [
+      "overall photographic superiority",
+      "closure reconstruction",
+      "robotic latch unlocking or insertion performance"
+    ],
+    "visualTradeoff": "Original front photo texture retains more photographed pile/embroidery detail; the new geometric eyes and cloth remain stylized. Preview lighting differs, so no numerical image-fidelity score is assigned."
+  }
+}

@@ -29,8 +29,9 @@ export function applyRedBirdieFinish(mesh: Mesh<BufferGeometry, Material>, model
     let map = resources.textures.get(key);
     if (!map) {
       map = new TextureLoader().load(`${import.meta.env.BASE_URL}assets/red-birdie/textures/${file}.png`);
-      // MuJoCo stores the OBJ V coordinate with its image-origin convention.
-      map.flipY = false;
+      // Upright panel maps use MuJoCo's image origin. The top photograph runs
+      // from the front hinge to the rear lip, so its V direction is opposite.
+      map.flipY = file === 'box_top';
       if (color) map.colorSpace = SRGBColorSpace;
       map.wrapS = map.wrapT = RepeatWrapping;
       map.repeat.set(repeat, repeat);

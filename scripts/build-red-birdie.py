@@ -15,6 +15,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'RedBirdie_Asset'
 OUT = ROOT / 'public/assets/red-birdie'
+SCENE_SCALE = 0.90
 for folder in ['meshes', 'textures']:
     (OUT / folder).mkdir(parents=True, exist_ok=True)
 rng = np.random.default_rng(202211)
@@ -288,6 +289,44 @@ ET.SubElement(plush,'geom',name='c_soft_base',type='box',pos='0 0 .014',size='.0
 actuators=ET.SubElement(result,'actuator')
 for name,joint,limit in [('lid_servo','lid_hinge','2.18166'),('left_flap_servo','flap_l_hinge','1.91986'),('right_flap_servo','flap_r_hinge','1.91986')]:
     ET.SubElement(actuators,'position',name=name,joint=joint,kp='.35',kv='.035',ctrlrange='0 '+limit,forcerange='-.15 .15')
+
+# Scale in model coordinates, leaving the table and world placement untouched.
+# Meshes, colliders, hinges, contact margins and COMs must all agree. Preserve
+# density (mass s^3, inertia s^5) and scale hinge torques/gains by s^4.
+def scaled(value, factor):
+    return ' '.join(f'{float(v)*factor:.10g}' for v in value.split())
+
+for element in result.iter():
+    if element.tag == 'mesh':
+        element.set('scale', scaled(element.get('scale', '1 1 1'), SCENE_SCALE))
+    if element.tag in ['body', 'geom', 'joint', 'site', 'inertial']:
+        for attribute in ['pos', 'fromto']:
+            if attribute in element.attrib:
+                element.set(attribute, scaled(element.get(attribute), SCENE_SCALE))
+    if element.tag == 'geom':
+        for attribute in ['size', 'margin', 'gap']:
+            if attribute in element.attrib:
+                element.set(attribute, scaled(element.get(attribute), SCENE_SCALE))
+        if 'friction' in element.attrib:
+            values=element.get('friction').split()
+            element.set('friction', values[0]+' '+scaled(' '.join(values[1:]),SCENE_SCALE))
+        if 'solimp' in element.attrib:
+            values=element.get('solimp').split()
+            values[2]=scaled(values[2],SCENE_SCALE)
+            element.set('solimp',' '.join(values))
+    if element.tag == 'inertial':
+        element.set('mass', scaled(element.get('mass'), SCENE_SCALE**3))
+        for attribute in ['diaginertia','fullinertia']:
+            if attribute in element.attrib:
+                element.set(attribute, scaled(element.get(attribute),SCENE_SCALE**5))
+    if element.tag == 'joint':
+        for attribute in ['damping','frictionloss','armature']:
+            if attribute in element.attrib:
+                element.set(attribute, scaled(element.get(attribute),SCENE_SCALE**(5 if attribute=='armature' else 4)))
+    if element.tag == 'position':
+        for attribute in ['kp','kv','forcerange']:
+            if attribute in element.attrib:
+                element.set(attribute, scaled(element.get(attribute),SCENE_SCALE**4))
 ET.indent(result,space='  ')
 ET.ElementTree(result).write(OUT/'task.xml',encoding='utf-8',xml_declaration=True)
 # Separate submodels avoid importing carton actuators into the plush attachment.
@@ -297,5 +336,5 @@ for selected in ['box', 'plush']:
         if body.get('name') != selected: submodel.find('worldbody').remove(body)
     if selected == 'plush': submodel.remove(submodel.find('actuator'))
     ET.ElementTree(submodel).write(OUT/f'{selected}.xml',encoding='utf-8',xml_declaration=True)
-(OUT/'metadata.json').write_text(json.dumps({'units':'metres','estimatedDimensions':True,'boxDimensions':[.22,.19,.32],'twoFreeBodies':['package_box','toy_plush'],'initialState':'closed box, plush inside','sources':['User-supplied redbird photographs','User-supplied RedBirdie_Asset carton artwork and cut-out mesh'],'reconstruction':'Rounded body and padded belly; independent embroidered eyes; feather lobes; toe seams; two-sided felt crest/tail; short pile fibers; braided handles.'},indent=2)+'\n')
+(OUT/'metadata.json').write_text(json.dumps({'units':'metres','estimatedDimensions':True,'nominalBoxDimensions':[.22,.19,.32],'sceneScale':SCENE_SCALE,'boxDimensions':[round(v*SCENE_SCALE,6) for v in [.22,.19,.32]],'twoFreeBodies':['package_box','toy_plush'],'initialState':'closed box, plush inside','sources':['User-supplied redbird photographs','User-supplied RedBirdie_Asset carton artwork and cut-out mesh'],'reconstruction':'Rounded body and padded belly; separate 3D eye rings; feather lobes; toe seams; two-sided felt crest/tail; short pile fibers; braided handles. Carton lid, tuck tab, rear wall and folding-flap topology are inherited from the supplied prototype; the closure is not a reconstructed mechanical latch.'},indent=2)+'\n')
 print(f'Built {len(parts)} plush meshes and articulated carton in {OUT}')

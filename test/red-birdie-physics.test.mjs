@@ -17,6 +17,12 @@ test('Red Birdie starts inside an independent carton, opens physically, can be r
     assert.equal(model.jnt_type[plushJoint], 0);
     assert.notEqual(model.jnt_qposadr[boxJoint], toyAddress);
     assert.ok(model.body_mass[box] > 0 && model.body_mass[plush] > 0);
+    const front = namedId(model, 'geom', 'package_c_front_wall');
+    const back = namedId(model, 'geom', 'package_c_back_wall');
+    assert.ok(Math.abs(model.geom_size[front*3]*2-.198)<1e-10, 'carton width is uniformly reduced to 90%');
+    assert.ok(Math.abs(model.geom_size[front*3+2]*2-.288)<1e-10, 'carton height is uniformly reduced to 90%');
+    assert.ok(Math.abs((model.geom_pos[back*3+1]+model.geom_size[back*3+1])*2-.171)<1e-10, 'carton depth matches the same scale');
+    assert.ok(Math.abs(model.body_mass[plush]-.17*.9**3)<1e-10, 'mass follows density-preserving scaling');
     mujoco.mj_forward(model, data);
     const initialToy = position(plush);
     const initialBox = position(box);
@@ -30,6 +36,12 @@ test('Red Birdie starts inside an independent carton, opens physically, can be r
     const lid = namedId(model,'jnt','package_lid_hinge');
     assert.ok(data.qpos[model.jnt_qposadr[lid]] > 1.8, 'the actual lid hinge opens beyond 100 degrees');
     assert.ok(Math.abs(position(box)[2]-initialBox[2]) < .002);
+    data.ctrl[28] = data.ctrl[29] = data.ctrl[30] = 0;
+    for (let i=0;i<2000;i++) mujoco.mj_step(model,data);
+    assert.ok(Math.abs(data.qpos[model.jnt_qposadr[lid]]) < .08, 'scaled carton closes under the scaled servos');
+    data.ctrl[28] = 1.91986;
+    data.ctrl[29] = data.ctrl[30] = 1.5708;
+    for (let i=0;i<2000;i++) mujoco.mj_step(model,data);
     // Move the free toy out, then let dynamics settle it separately on the table.
     data.qpos[toyAddress] = .28;
     data.qpos[toyAddress+1] = -.04;
