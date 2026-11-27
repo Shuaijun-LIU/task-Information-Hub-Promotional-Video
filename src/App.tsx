@@ -269,7 +269,7 @@ export function App() {
       <SceneChildren target={target} resetGeneration={resetGeneration} showGizmo={sim.gizmo} onReset={reset} controllerRef={controllerRef} />
       <ClickSelectOverlay />
       <DragInteraction />
-      {scene.key === 'piperTable' && <RedBirdieControls />}
+      {scene.key === 'piperTable' && <RedBirdieControls resetGeneration={resetGeneration} />}
       <group userData={{ sensorOverlay: true }}>
         <ContactMarkers visible={debug.contacts} />
         <Debug showSites={debug.sites} showJoints={debug.joints} />

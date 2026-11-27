@@ -13,8 +13,8 @@ page.on('response',r=>{if(r.status()>=400)errors.push(`HTTP ${r.status()} ${r.ur
 try {
   await page.goto(url,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.documentElement.dataset.presentationStatus==='ready'&&window.redBirdieTask&&window.robotDemo&&document.documentElement.dataset.ikSite,null,{timeout:180_000});
-  assert.equal(await page.evaluate(()=>document.documentElement.dataset.sceneBodies),'45');
-  assert.deepEqual(await page.evaluate(()=>window.robotDemo.getCtrl()),Array(31).fill(0));
+  assert.equal(await page.evaluate(()=>document.documentElement.dataset.sceneBodies),'66');
+  assert.deepEqual(await page.evaluate(()=>window.robotDemo.getCtrl()),Array(32).fill(0));
   const initial=await page.evaluate(()=>window.redBirdieTask.getState());
   assert.ok(Math.hypot(initial.plush[0]-initial.box[0],initial.plush[1]-initial.box[1])<.025);
   assert.ok(initial.plush[2]>initial.box[2]&&initial.plush[2]<initial.box[2]+.01);
@@ -23,12 +23,12 @@ try {
   await page.screenshot({path:'artifacts/red-birdie-packed.png'});
   console.log('PASS packed initial state, inspection camera, and local textures');
   await page.getByRole('button',{name:'Open box',exact:true}).click();
-  assert.deepEqual((await page.evaluate(()=>window.robotDemo.getCtrl())).slice(28),[1.91986,1.5708,1.5708]);
-  await page.waitForFunction(()=>window.redBirdieTask.getState().lid>1.8,null,{timeout:90_000});
+  await page.waitForFunction(()=>window.redBirdieTask.getState().phase==='open'&&window.redBirdieTask.getState().lid>1.8,null,{timeout:90_000});
+  assert.deepEqual((await page.evaluate(()=>window.robotDemo.getCtrl())).slice(28),[1.91986,1.5708,1.5708,1.5708]);
   await page.screenshot({path:'artifacts/red-birdie-open.png'});
   console.log('PASS actual package lid opens beyond 100 degrees');
   await page.getByRole('button',{name:'Close box',exact:true}).click();
-  await page.waitForFunction(()=>Math.abs(window.redBirdieTask.getState().lid)<.08,null,{timeout:90_000});
+  await page.waitForFunction(()=>window.redBirdieTask.getState().phase==='closed'&&Math.abs(window.redBirdieTask.getState().lid)<.08,null,{timeout:90_000});
   console.log('PASS actual package lid closes');
   await page.locator('select').selectOption({label:'Arm 4'});
   await page.waitForFunction(()=>document.documentElement.dataset.ikSite==='r3_tcp');

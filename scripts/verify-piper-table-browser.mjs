@@ -16,7 +16,7 @@ page.on('response', (response) => { if (response.status() >= 400) errors.push(`H
 page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
 page.on('request', (request) => requests.push(request.url()));
 const getCtrl = () => page.evaluate(() => window.robotDemo.getCtrl());
-const zero = Array(31).fill(0);
+const zero = Array(32).fill(0);
 const changed = (before, after) => before.flatMap((value, index) => Math.abs(value - after[index]) > 1e-5 ? [index] : []);
 const selectArm = async (arm) => {
   await page.locator('select').selectOption({ label: `Arm ${arm + 1}` });
@@ -29,7 +29,7 @@ try {
   const state = await page.evaluate(() => ({ ...document.documentElement.dataset }));
   assert.equal(state.sceneKey, 'piperTable');
   assert.equal(state.sceneInstances, '4');
-  assert.equal(state.sceneBodies, '45');
+  assert.equal(state.sceneBodies, '66');
   await page.waitForFunction(() => document.documentElement.dataset.presentationStatus === 'ready');
   assert.deepEqual(await getCtrl(), zero, 'all four arms start at the official folded zero with closed grippers');
   const names = Array.from({ length: 4 }, (_, arm) => reference.joints.map(({ name }) => `r${arm}_${name}`)).flat();

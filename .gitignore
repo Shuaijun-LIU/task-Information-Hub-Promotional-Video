@@ -4,6 +4,8 @@ artifacts/
 *.local
 .env
 .DS_Store
+__pycache__/
+*.py[cod]
 # Original photo/model deliveries remain local; optimized runtime assets are tracked.
 /redbird/
 /RedBirdie_Asset/

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createTableModel, namedId } from './helpers/piper-table-model.mjs';
+import { createPackageMotion, requestPackageMotion, advancePackageMotion } from '../src/packageMotion.js';
 
 test('Red Birdie starts inside an independent carton, opens physically, can be removed, and resets inside', async () => {
   const { mujoco, model, data } = await createTableModel();
@@ -10,6 +11,14 @@ test('Red Birdie starts inside an independent carton, opens physically, can be r
     const boxJoint = namedId(model, 'jnt', 'package_box_free');
     const plushJoint = namedId(model, 'jnt', 'toy_plush_free');
     const toyAddress = model.jnt_qposadr[plushJoint];
+    const addresses = Object.fromEntries(Object.entries({lid:'package_lid_hinge',tab:'package_tab_hinge',leftFlap:'package_flap_l_hinge',rightFlap:'package_flap_r_hinge'}).map(([key,name])=>[key,model.jnt_qposadr[namedId(model,'jnt',name)]]));
+    const positions = () => Object.fromEntries(Object.entries(addresses).map(([key,address])=>[key,data.qpos[address]]));
+    const motion = createPackageMotion(), phases=[];
+    const step = count => {for(let i=0;i<count;i++) {
+      data.ctrl.set(advancePackageMotion(motion,positions()),28);
+      if(phases.at(-1)!==motion.phase)phases.push(motion.phase);
+      mujoco.mj_step(model,data);
+    }};
     const position = body => Array.from(data.xpos.slice(body*3,body*3+3));
     assert.equal(model.body_parentid[box], 0);
     assert.equal(model.body_parentid[plush], 0);
@@ -30,18 +39,21 @@ test('Red Birdie starts inside an independent carton, opens physically, can be r
     assert.ok(Math.hypot(initialToy[0]-initialBox[0], initialToy[1]-initialBox[1]) < .02);
     for (let i=0;i<1000;i++) mujoco.mj_step(model,data);
     assert.ok(Math.abs(position(plush)[2] - initialToy[2]) < .002, 'packed toy stays upright on the inner floor');
-    data.ctrl[28] = 1.91986;
-    data.ctrl[29] = data.ctrl[30] = 1.5708;
-    for (let i=0;i<2000;i++) mujoco.mj_step(model,data);
+    requestPackageMotion(motion,true,positions());
+    step(1000);
     const lid = namedId(model,'jnt','package_lid_hinge');
     assert.ok(data.qpos[model.jnt_qposadr[lid]] > 1.8, 'the actual lid hinge opens beyond 100 degrees');
+    assert.equal(motion.phase,'open');
+    assert.ok(phases.indexOf('releasing')<phases.indexOf('opening'), 'the tongue is released before lifting the lid');
+    assert.ok(positions().tab>1.44, 'the scored tongue unfolds with the open lid');
     assert.ok(Math.abs(position(box)[2]-initialBox[2]) < .002);
-    data.ctrl[28] = data.ctrl[29] = data.ctrl[30] = 0;
-    for (let i=0;i<2000;i++) mujoco.mj_step(model,data);
+    requestPackageMotion(motion,false,positions());
+    step(1500);
     assert.ok(Math.abs(data.qpos[model.jnt_qposadr[lid]]) < .08, 'scaled carton closes under the scaled servos');
-    data.ctrl[28] = 1.91986;
-    data.ctrl[29] = data.ctrl[30] = 1.5708;
-    for (let i=0;i<2000;i++) mujoco.mj_step(model,data);
+    assert.equal(motion.phase,'closed');
+    assert.ok(Math.abs(positions().tab)<.05, 'the tongue seats after the lid closes');
+    requestPackageMotion(motion,true,positions());
+    step(1000);
     // Move the free toy out, then let dynamics settle it separately on the table.
     data.qpos[toyAddress] = .28;
     data.qpos[toyAddress+1] = -.04;

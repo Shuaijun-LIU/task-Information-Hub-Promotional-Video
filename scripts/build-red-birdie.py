@@ -10,7 +10,8 @@ import shutil
 import copy
 import xml.etree.ElementTree as ET
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
+from red_birdie_details import build_carton, T
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'RedBirdie_Asset'
@@ -38,14 +39,21 @@ class Mesh:
         self.faces.extend(tuple(index + v for v in face) for face in other.faces)
 
     def save(self):
+        # Index repeated OBJ corners to keep the detailed web asset compact.
+        unique, indices, lookup = [], [], {}
+        for vertex, uv in zip(self.vertices,self.uv):
+            key=tuple(round(float(x),7) for x in [*vertex,*uv])
+            if key not in lookup:
+                lookup[key]=len(unique); unique.append(key)
+            indices.append(lookup[key])
         with (OUT / 'meshes' / f'{self.name}.obj').open('w') as stream:
             stream.write('# metres, Z up, front -Y; photo-referenced reconstruction\n')
-            for vertex in self.vertices:
-                stream.write('v %.7f %.7f %.7f\n' % tuple(vertex))
-            for uv in self.uv:
-                stream.write('vt %.7f %.7f\n' % tuple(uv))
+            for row in unique:
+                stream.write('v %.7f %.7f %.7f\n' % tuple(row[:3]))
+            for row in unique:
+                stream.write('vt %.7f %.7f\n' % tuple(row[3:]))
             for face in self.faces:
-                stream.write('f ' + ' '.join(f'{v+1}/{v+1}' for v in face) + '\n')
+                stream.write('f ' + ' '.join(f'{indices[v]+1}/{indices[v]+1}' for v in face) + '\n')
         return self.name
 
 
@@ -147,7 +155,8 @@ for texture in asset.findall('texture'):
 
 # Real photo logo on a separately padded belly, without projecting eyes or
 # background shadows onto the entire body. The rest is clean textile shading.
-photo = Image.open(ROOT/'redbird/51281795720041_.pic.jpg').convert('RGB').transpose(Image.Transpose.ROTATE_270).resize((600,800))
+photo_full = Image.open(ROOT/'redbird/51281795720041_.pic.jpg').convert('RGB').transpose(Image.Transpose.ROTATE_270)
+photo = photo_full.resize((600,800))
 ph = np.asarray(photo)
 height,width = 512,1024
 theta = (np.arange(height)+.5)/height*math.pi
@@ -169,9 +178,18 @@ for name, color in [('fabric_red',(164,7,35)),('fabric_gold',(166,117,47)),('fel
     size=512
     noise=rng.normal(0,1,(size,size))
     fibers=sum(np.roll(noise,i,axis=0) for i in range(7))/7
-    values=np.array(color)+fibers[:,:,None]*11+noise[:,:,None]*1.6
+    region={'fabric_red':(157,390,199,450),'fabric_gold':(165,609,202,634),'fabric_white':(241,408,276,433)}.get(name)
+    detail=np.zeros((size,size,3))
+    if region:
+        sx,sy=photo_full.width/600,photo_full.height/800
+        patch=photo_full.crop(tuple(round(v*(sx if i%2==0 else sy)) for i,v in enumerate(region)))
+        patch=patch.resize((256,256))
+        high=np.asarray(patch).astype(float)-np.asarray(patch.filter(ImageFilter.GaussianBlur(7))).astype(float)
+        high=np.concatenate([high,high[:,::-1]],axis=1)
+        detail=np.concatenate([high,high[::-1]],axis=0)
+    values=np.array(color)+fibers[:,:,None]*5+detail*.95+noise[:,:,None]*1.2
     Image.fromarray(np.uint8(np.clip(values,0,255))).save(OUT/'textures'/f'{name}.png')
-    bump=np.uint8(np.clip(128+fibers*45+noise*9,0,255))
+    bump=np.uint8(np.clip(128+detail.mean(axis=2)*1.8+fibers*25+noise*5,0,255))
     Image.fromarray(bump).save(OUT/'textures'/f'{name}_bump.png')
 
 parts=[]
@@ -201,15 +219,30 @@ for sign in [-1,1]:
 add(feet,'fabric_gold')
 add(seams,'toe_thread')
 add(ellipsoid('beak',(0,-.062,.162),(.0085,.007,.0065),24,40),'fabric_red')
-for label,radii,y,material in [('eye_white',(.0155,.0045,.019),-.049,'fabric_white'),('eye_blue',(.0132,.0038,.0169),-.052,'eye_blue'),('eye_black',(.0107,.0033,.014),-.0546,'eye_black')]:
-    eyes=Mesh(label)
-    for sign in [-1,1]:
-        eyes.add(ellipsoid('eye',(sign*.026,y,.175),radii,28,48,sign*18))
-    add(eyes,material)
-glints=Mesh('eye_stitches')
-for sign in [-1,1]:
-    glints.add(ellipsoid('stitch',(sign*.034,-.0581,.180),(.0042,.0008,.0013),12,24,sign*20))
-add(glints,'fabric_white')
+# Embroidered eyes retain the real photograph on shallow, inward-tilted cloth
+# caps, rather than concentric plastic-looking spheres and synthetic glints.
+for side,sign,cx,cy in [('left',-1,250,326),('right',1,352,325)]:
+    angle=math.radians(-sign*18)
+    px=(cx+(x*.0155*math.cos(angle)+z*.019*math.sin(angle))/.00049).round().astype(int)
+    py=(cy-(-x*.0155*math.sin(angle)+z*.019*math.cos(angle))/.00049).round().astype(int)
+    px=np.clip(px,0,599); py=np.clip(py,0,799)
+    sampled=ph[py,px].astype(float)
+    red=(sampled[:,:,0]>sampled[:,:,1]*1.45)&(sampled[:,:,0]>sampled[:,:,2]*1.15)
+    sampled[red]=np.array([134,5,27])+np.clip(sampled[red]-sampled[red].mean(axis=0),-16,16)*.45
+    blend=np.clip((np.cos(phi)[None,:]-.10)/.45,0,1)
+    image=sampled*blend[:,:,None]+np.array([134,5,27])*(1-blend[:,:,None])
+    Image.fromarray(np.uint8(np.clip(image,0,255))).save(OUT/'textures'/f'eye_{side}.png')
+    cap=ellipsoid('eye_'+side,(sign*.026,-.049,.175),(.0155,.0023,.019),32,64,-sign*18)
+    # Follow the rounded face instead of burying the lower half of a flat eye
+    # cap in the body, or leaving the upper embroidery floating above it.
+    for vertex in cap.vertices:
+        xx,yy,zz=vertex
+        cosine=np.clip((zz-.115)/.101,-1,1)
+        radial=math.sqrt(max(0,1-cosine*cosine))
+        if cosine<0: radial=radial**.55
+        face_y=-.002-.060*math.sqrt(max(0,radial*radial-(xx/.084)**2))
+        vertex[1]=face_y+(yy+.049)*.45-.0002
+    add(cap,'eye_'+side)
 crest_pixels=[(223,94),(243,111),(257,137),(265,167),(270,208),(277,229),(299,195),(300,230),(320,200),(324,233),(346,201),(349,224),(341,251),(321,258),(277,254),(258,244),(249,217),(247,166),(239,129)]
 outline=[((x-300)*.00043,.208+(250-z)*.00043) for x,z in crest_pixels]
 add(felt('crest',outline,origin=(0,-.004,0)),'felt_orange')
@@ -220,63 +253,46 @@ add(tube('back_seam',back_pts,.00022,6),'red_thread')
 
 # Short individual pile fibers soften silhouettes; no collision or extra bodies.
 fur=Mesh('fur')
-for center,radii,count in [((0,-.002,.115),(.084,.060,.101),6500)]+[(c,r,450) for c,r in wing_specs]:
+for center,radii,count in [((0,-.002,.115),(.084,.060,.101),18000)]+[(c,r,900) for c,r in wing_specs]:
     for _ in range(count):
         direction=rng.normal(size=3); direction/=np.linalg.norm(direction)
-        if count==6500 and direction[2]<0:
+        if count==18000 and direction[2]<0:
             radius=np.linalg.norm(direction[:2])
             direction[:2]*=radius**(-.45)
         point=np.array(center)+np.array(radii)*direction
         if direction[1]<-.25 and abs(point[0])<.067:
-            if (point[0]/.063)**2+((point[2]-.094)/.059)**2<1.08 or point[2]>.152:
+            eyes=min(((point[0]-sign*.026)/.021)**2+((point[2]-.175)/.025)**2 for sign in [-1,1])
+            beak=(point[0]/.012)**2+((point[2]-.162)/.010)**2
+            if (point[0]/.063)**2+((point[2]-.094)/.059)**2<1.08 or eyes<1.1 or beak<1.1:
                 continue
         normal=direction/np.array(radii); normal/=np.linalg.norm(normal)
         tangent=np.cross(normal,[0,0,1.])
         if np.linalg.norm(tangent)<.01: tangent=np.cross(normal,[1.,0,0])
         tangent/=np.linalg.norm(tangent)
-        length=rng.uniform(.0006,.00125)
+        length=rng.uniform(.0008,.0018)
         tip=point+normal*length+np.array([0,0,-length*.3])
         width=.00007
         fur.tri([point-tangent*width,point+tangent*width,tip], [(0,0),(1,0),(.5,1)])
-add(fur,'fabric_red')
-
-# Braided, hanging rope handles replace the smooth plastic-looking tubes.
-for side,sign in [('left',-1),('right',1)]:
-    rope=Mesh(f'rope_{side}')
-    t=np.linspace(0,math.pi,80)
-    center=np.array([(sign*(.112+.018*math.sin(q)),.050*math.cos(q),.262-.061*math.sin(q)) for q in t])
-    for strand in range(3):
-        phase=t*34+strand*2*math.pi/3
-        pts=center+np.stack([np.cos(phase)*.0009,np.zeros_like(t),np.sin(phase)*.0009],axis=1)
-        rope.add(tube('strand',pts,.0009,6))
-    rope.save()
+add(fur,'fabric_pile')
 
 # Compile a clean asset-only MJCF: two separate free roots, articulated carton.
 result=ET.Element('mujoco',model='photo_referenced_red_birdie')
 ET.SubElement(result,'compiler',angle='degree',meshdir='meshes',texturedir='textures',inertiafromgeom='false')
 result.append(asset)
+box,equality,carton_details=build_carton(asset,SOURCE,OUT,Mesh,polygon_triangles,tube,ellipsoid)
 for name, material in parts:
     ET.SubElement(asset,'mesh',name=name,file=name+'.obj')
-for name in ['fabric_red','fabric_gold','felt_orange','fabric_white','belly']:
+for name in ['fabric_red','fabric_gold','felt_orange','fabric_white','belly','eye_left','eye_right']:
     ET.SubElement(asset,'texture',name='t_'+name,type='2d',file=name+'.png')
     ET.SubElement(asset,'material',name='m_'+name,texture='t_'+name,rgba='1 1 1 1',specular='.05',shininess='.1')
+ET.SubElement(asset,'material',name='m_fabric_pile',texture='t_fabric_red',rgba='1 1 1 1',specular='0')
 for name,color in [('eye_blue','.008 .35 .70 1'),('eye_black','.001 .002 .003 1'),('toe_thread','.20 .10 .025 1'),('red_thread','.19 .002 .015 1'),('window','1 1 1 .10')]:
     ET.SubElement(asset,'material',name='m_'+name,rgba=color)
 world=ET.SubElement(result,'worldbody')
-box=model.find('worldbody/body')
-box.set('name','box'); box.set('pos','0 0 0')
-box.find('freejoint').set('name','box_free')
-for body in box.findall('body'):
-    body.set('name',{'flap_l':'flap_left','flap_r':'flap_right'}.get(body.get('name'),body.get('name')))
-    joint=body.find('joint')
-    joint.set('damping','.012'); joint.set('frictionloss','.0015')
-for geom in box.iter('geom'):
-    if geom.get('group')=='3':
-        geom.set('solref','.008 1'); geom.set('margin','.0001')
 # A thin clear PET sheet is part of the carton, not a third task object.
 ET.SubElement(box,'geom',name='v_window',type='box',pos='0 -.0944 .205',size='.074 .00005 .082',material='m_window',contype='0',conaffinity='0',group='2')
 world.append(box)
-plush=ET.SubElement(world,'body',name='plush',pos='0 -.013 .0033')
+plush=ET.SubElement(world,'body',name='plush',pos=f'0 -.013 {T+.0006}')
 ET.SubElement(plush,'freejoint',name='plush_free')
 ET.SubElement(plush,'inertial',pos='0 -.004 .11',mass='.17',diaginertia='.00085 .00096 .00065')
 for name,material in parts:
@@ -289,6 +305,8 @@ ET.SubElement(plush,'geom',name='c_soft_base',type='box',pos='0 0 .014',size='.0
 actuators=ET.SubElement(result,'actuator')
 for name,joint,limit in [('lid_servo','lid_hinge','2.18166'),('left_flap_servo','flap_l_hinge','1.91986'),('right_flap_servo','flap_r_hinge','1.91986')]:
     ET.SubElement(actuators,'position',name=name,joint=joint,kp='.35',kv='.035',ctrlrange='0 '+limit,forcerange='-.15 .15')
+ET.SubElement(actuators,'position',name='tab_servo',joint='tab_hinge',kp='.030',kv='.0012',ctrlrange='-1.658 1.745',forcerange='-.008 .008')
+result.append(equality)
 
 # Scale in model coordinates, leaving the table and world placement untouched.
 # Meshes, colliders, hinges, contact margins and COMs must all agree. Preserve
@@ -320,7 +338,7 @@ for element in result.iter():
             if attribute in element.attrib:
                 element.set(attribute, scaled(element.get(attribute),SCENE_SCALE**5))
     if element.tag == 'joint':
-        for attribute in ['damping','frictionloss','armature']:
+        for attribute in ['damping','frictionloss','armature','stiffness']:
             if attribute in element.attrib:
                 element.set(attribute, scaled(element.get(attribute),SCENE_SCALE**(5 if attribute=='armature' else 4)))
     if element.tag == 'position':
@@ -334,7 +352,22 @@ for selected in ['box', 'plush']:
     submodel=copy.deepcopy(result)
     for body in list(submodel.find('worldbody')):
         if body.get('name') != selected: submodel.find('worldbody').remove(body)
-    if selected == 'plush': submodel.remove(submodel.find('actuator'))
+    if selected == 'plush':
+        submodel.remove(submodel.find('actuator'))
+        submodel.remove(submodel.find('equality'))
     ET.ElementTree(submodel).write(OUT/f'{selected}.xml',encoding='utf-8',xml_declaration=True)
-(OUT/'metadata.json').write_text(json.dumps({'units':'metres','estimatedDimensions':True,'nominalBoxDimensions':[.22,.19,.32],'sceneScale':SCENE_SCALE,'boxDimensions':[round(v*SCENE_SCALE,6) for v in [.22,.19,.32]],'twoFreeBodies':['package_box','toy_plush'],'initialState':'closed box, plush inside','sources':['User-supplied redbird photographs','User-supplied RedBirdie_Asset carton artwork and cut-out mesh'],'reconstruction':'Rounded body and padded belly; separate 3D eye rings; feather lobes; toe seams; two-sided felt crest/tail; short pile fibers; braided handles. Carton lid, tuck tab, rear wall and folding-flap topology are inherited from the supplied prototype; the closure is not a reconstructed mechanical latch.'},indent=2)+'\n')
-print(f'Built {len(parts)} plush meshes and articulated carton in {OUT}')
+used_meshes={entry.get('file') for entry in asset.findall('mesh')}
+for file in (OUT/'meshes').glob('*.obj'):
+    if file.name not in used_meshes: file.unlink()
+(OUT/'metadata.json').write_text(json.dumps({
+    'version':3,'units':'metres','estimatedDimensions':True,
+    'nominalBoxDimensions':[.22,.19,.32],'sceneScale':SCENE_SCALE,
+    'boxDimensions':[round(v*SCENE_SCALE,6) for v in [.22,.19,.32]],
+    'twoFreeBodies':['package_box','toy_plush'],'initialState':'closed box, tongue seated inside, plush inside',
+    'cartonDetailsNominal':carton_details,
+    'cartonDetails':{key:(value if key=='cordLinksPerHandle' else [v*SCENE_SCALE for v in value] if isinstance(value,list) else value*SCENE_SCALE) for key,value in carton_details.items()},
+    'sources':['User-supplied redbird photographs','User-supplied RedBirdie_Asset front artwork and photo-traced window'],
+    'reconstruction':'Rebuilt lid thumb opening, notched rear wall, separate folding tongue, turned-out rear lip, coated-board skins and cut edges. Two-end-attached articulated braided handles with real perforations and inside knots. Photo-derived cloth grain and embroidered-eye textures on shallow 3D caps.',
+    'physicalApproximation':'Paper panels and tongue use hinged rigid pieces; handles use 10 ball-jointed links each. Paper/yarn strain, snap force and material parameters are not experimentally calibrated.'
+},indent=2)+'\n')
+print(f'Built {len(parts)} plush meshes, rebuilt carton, folding tongue and articulated handles in {OUT}')

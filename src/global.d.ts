@@ -4,7 +4,7 @@ declare global {
   interface Window {
     redBirdieTask?: {
       setOpen(open: boolean): void;
-      getState(): { box: number[]; plush: number[]; lid: number; leftFlap: number; rightFlap: number };
+      getState(): { box: number[]; plush: number[]; lid: number; tab: number; leftFlap: number; rightFlap: number; phase:string };
     };
     robotDemo?: {
       getSimulationTime(): number;

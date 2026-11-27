@@ -20,8 +20,9 @@ calibration, bounded IK, and a black/silver-gray material palette based on
 manufacturer photographs. Controls are shared with Scene 1.
 
 The photo-referenced Red Birdie plush starts inside its own separate carton on
-the tabletop. Package controls open/close the hinged lid and folding flaps,
-and provide a close inspection view. Both objects support physical dragging;
+the tabletop. Package controls release the folding tongue before raising the
+lid, and close/reseat it in reverse order. Close views show the reconstructed
+closure and articulated braided handles. Both objects support physical dragging;
 reset restores the packed state. [Asset details](public/assets/red-birdie/README.md).
 
 [Model sources, joint audit and color reference](docs/piper-scene2-model-audit.md).

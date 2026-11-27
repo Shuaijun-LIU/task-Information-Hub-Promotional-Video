@@ -105,8 +105,9 @@ add surface detail without changing the robot's joints or controls.
 
 The tabletop now contains the photo-referenced Red Birdie plush inside an
 independent carton. Both have separate free joints, collision shapes and
-inertias. The carton's lid and two folding flaps have three additional
-actuators after the original 28 robot controls. Reset restores the closed,
+inertias. The carton's lid, tongue and two folding flaps have four additional
+actuators after the original 28 robot controls. Both cord handles use ten
+ball-jointed links with their endpoints attached to the carton. Reset restores the closed,
 packed state. Native dynamics checks cover stable containment, opening,
 separate removal/drop of the toy, and reset. `npm run verify:redbird` checks
 the package controls, textured rendering and inspection views in a browser.

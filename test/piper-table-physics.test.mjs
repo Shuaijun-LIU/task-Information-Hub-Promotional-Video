@@ -10,11 +10,11 @@ const reference = JSON.parse(readFileSync(new URL('./fixtures/piper-official-kin
 test('Scene 2 reuses the floor and supports four arms on the compact table, with official zero and stable dynamics', async () => {
   const { mujoco, model, data } = await createTableModel();
   try {
-    assert.equal(model.nbody, 45);
-    assert.equal(model.nq, 49);
-    assert.equal(model.nu, 31);
+    assert.equal(model.nbody, 66);
+    assert.equal(model.nq, 130);
+    assert.equal(model.nu, 32);
     const names = Array.from({ length: model.nbody }, (_, i) => modelName(model, model.name_bodyadr[i]));
-    assert.ok(names.every((name) => name === 'world' || ['green_table', 'assembly_platform', 'platform_inset', 'package_box', 'package_lid', 'package_flap_left', 'package_flap_right', 'toy_plush'].includes(name) || /^r[0-3]_(base_link|link[1-8])$/.test(name)));
+    assert.ok(names.every((name) => name === 'world' || ['green_table', 'assembly_platform', 'platform_inset', 'package_box', 'package_lid', 'package_tuck_tab', 'package_flap_left', 'package_flap_right', 'toy_plush'].includes(name) || /^package_rope_[lr]_\d+$/.test(name) || /^r[0-3]_(base_link|link[1-8])$/.test(name)));
     const floorTop = namedId(model, 'body', 'platform_inset');
     assert.ok(Math.abs(model.body_pos[floorTop * 3 + 2] + 0.006 - PIPER_TABLE_LAYOUT.floorHeight) < 1e-12);
     const top = namedId(model, 'geom', 'table_top');

@@ -19,7 +19,7 @@ type Resources = {
 export function applyRedBirdieFinish(mesh: Mesh<BufferGeometry, Material>, model: MujocoModel, geom: number, name: string, geomName: string, resources: Resources) {
   if (!/^(package_|toy_)/.test(name)) return false;
   const materialName = name.replace(/^(package_|toy_)m_/, '');
-  const fabric = /^(fabric_|belly|eye_|toe_thread|red_thread)/.test(materialName);
+  const fabric = /^(fabric_|belly|eye_|toe_thread|red_thread|rope$)/.test(materialName);
   const felt = materialName === 'felt_orange';
   const window = materialName === 'window';
   const original = mesh.material as MeshPhysicalMaterial;
@@ -49,30 +49,42 @@ export function applyRedBirdieFinish(mesh: Mesh<BufferGeometry, Material>, model
       sheen: fabric || felt ? 0.55 : 0,
       sheenRoughness: 0.9,
       sheenColor: fabric ? '#6b1b25' : '#7a3015',
-      clearcoat: window ? 1 : !fabric && !felt ? 0.10 : 0,
+      clearcoat: window ? 1 : !fabric && !felt ? 0.025 : 0,
       clearcoatRoughness: 0.55,
       envMapIntensity: window ? 0.7 : 0.35,
-      specularIntensity: fabric || felt ? 0.12 : 0.75,
+      specularIntensity: fabric || felt ? 0.07 : 0.30,
+      // Thin cardboard is planar. Averaging its outer/inner edge normals makes
+      // false bright seams where the perforated side panel is triangulated.
+      flatShading: /^(box_|paper_)/.test(materialName),
       side: DoubleSide,
       transparent: window,
       opacity: window ? 0.10 : 1,
       depthWrite: !window,
     });
-    if (/^(box_|paper_|rope$|fabric_|felt_|belly$)/.test(materialName)) {
-      material.map = texture(materialName, true, /^fabric_|^felt_/.test(materialName) ? 3 : 1);
+    if (/^(box_|paper_|rope$|fabric_|felt_|belly$|eye_(left|right)$)/.test(materialName)) {
+      const file = materialName === 'fabric_pile' ? 'fabric_red' : materialName;
+      material.map = texture(file, true, /^fabric_|^felt_/.test(materialName) ? 3 : 1);
       material.color.setRGB(1, 1, 1);
-      if (materialName === 'fabric_red') material.color.multiplyScalar(0.65);
+      if (materialName === 'fabric_red' || materialName === 'fabric_pile') material.color.multiplyScalar(0.65);
       if (materialName === 'fabric_gold') material.color.multiplyScalar(0.60);
       if (felt) material.color.multiplyScalar(0.70);
-      if (materialName === 'paper_inner') material.color.multiplyScalar(0.65);
+      if (/^box_/.test(materialName) && materialName !== 'box_front') material.color.multiplyScalar(0.55);
+      if (materialName === 'paper_inner') material.color.multiplyScalar(0.60);
+      if (materialName === 'paper_edge') material.color.multiplyScalar(0.65);
     }
-    const bumpName = materialName === 'belly' ? 'fabric_white' : /^(fabric_|felt_)/.test(materialName) ? materialName : '';
+    const bumpName = materialName === 'fabric_pile' ? '' : materialName === 'belly' || /^eye_/.test(materialName) ? 'fabric_white' : /^(fabric_|felt_)/.test(materialName) ? materialName : '';
     if (bumpName) {
       material.bumpMap = texture(`${bumpName}_bump`, false, 5);
       material.bumpScale = felt ? 0.00014 : 0.00038;
     }
+    if (/^(box_|paper_)/.test(materialName)) {
+      material.bumpMap = texture('paper_bump', false, 4);
+      material.bumpScale = 0.000045;
+    }
     if (materialName === 'fabric_white' || materialName === 'belly') material.sheenColor.set('#d9dde0');
     if (materialName === 'fabric_gold') material.sheenColor.set('#9b793a');
+    if (/^eye_/.test(materialName)) { material.sheenColor.set('#b4bac0'); material.sheen = 0.24; }
+    if (materialName === 'fabric_pile') { material.specularIntensity = 0; material.sheen = 0.35; }
     resources.materials.set(key, material);
   }
   if (model.geom_type[geom] === 7) {
@@ -83,7 +95,7 @@ export function applyRedBirdieFinish(mesh: Mesh<BufferGeometry, Material>, model
       let source = mesh.geometry;
       // OBJ triangle soup must be welded before averaging curved cloth normals;
       // otherwise the body and eyes acquire flat polygon facets.
-      const smooth = /^toy_v_(body|belly|wings|feet|beak|eye_)/.test(geomName);
+      const smooth = /^toy_v_(body|belly|wings|feet|beak|eye_)/.test(geomName) || /^package_v_(rope_|cord_)/.test(geomName);
       if (smooth) {
         const copy = source.clone();
         copy.deleteAttribute('normal');
@@ -108,7 +120,7 @@ export function applyRedBirdieFinish(mesh: Mesh<BufferGeometry, Material>, model
   }
   mesh.material.dispose();
   mesh.material = material;
-  mesh.castShadow = !window;
+  mesh.castShadow = !window && materialName !== 'fabric_pile';
   mesh.receiveShadow = true;
   mesh.userData.surfaceFinish = `red-birdie-${materialName}`;
   return true;
