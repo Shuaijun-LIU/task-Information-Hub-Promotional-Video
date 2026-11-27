@@ -1,4 +1,5 @@
 {
+  "version": 3,
   "units": "metres",
   "estimatedDimensions": true,
   "nominalBoxDimensions": [
@@ -16,10 +17,35 @@
     "package_box",
     "toy_plush"
   ],
-  "initialState": "closed box, plush inside",
+  "initialState": "closed box, tongue seated inside, plush inside",
+  "cartonDetailsNominal": {
+    "stockThickness": 0.0012,
+    "cordLinksPerHandle": 10,
+    "cordLengths": [
+      0.17829963172493038,
+      0.17829963172493038
+    ],
+    "tongueLength": 0.026,
+    "rearCutoutWidth": 0.072,
+    "rearCutoutDepth": 0.018,
+    "thumbNotchRadius": 0.0115
+  },
+  "cartonDetails": {
+    "stockThickness": 0.00108,
+    "cordLinksPerHandle": 10,
+    "cordLengths": [
+      0.16046966855243736,
+      0.16046966855243736
+    ],
+    "tongueLength": 0.0234,
+    "rearCutoutWidth": 0.0648,
+    "rearCutoutDepth": 0.0162,
+    "thumbNotchRadius": 0.01035
+  },
   "sources": [
     "User-supplied redbird photographs",
-    "User-supplied RedBirdie_Asset carton artwork and cut-out mesh"
+    "User-supplied RedBirdie_Asset front artwork and photo-traced window"
   ],
-  "reconstruction": "Rounded body and padded belly; separate 3D eye rings; feather lobes; toe seams; two-sided felt crest/tail; short pile fibers; braided handles. Carton lid, tuck tab, rear wall and folding-flap topology are inherited from the supplied prototype; the closure is not a reconstructed mechanical latch."
+  "reconstruction": "Rebuilt lid thumb opening, notched rear wall, separate folding tongue, turned-out rear lip, coated-board skins and cut edges. Two-end-attached articulated braided handles with real perforations and inside knots. Photo-derived cloth grain and embroidered-eye textures on shallow 3D caps.",
+  "physicalApproximation": "Paper panels and tongue use hinged rigid pieces; handles use 10 ball-jointed links each. Paper/yarn strain, snap force and material parameters are not experimentally calibrated."
 }

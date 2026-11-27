@@ -14,36 +14,84 @@
     <material name="m_paper_inner" texture="t_paper_inner" texrepeat="1 1" specular=".08" shininess=".15" />
     <texture name="t_rope" type="2d" file="rope.png" />
     <material name="m_rope" texture="t_rope" texrepeat="1 1" specular=".08" shininess=".15" />
-    <mesh name="back" file="back.obj" scale="0.9 0.9 0.9" />
-    <mesh name="back_inside" file="back_inside.obj" scale="0.9 0.9 0.9" />
-    <mesh name="bottom" file="bottom.obj" scale="0.9 0.9 0.9" />
-    <mesh name="bottom_inside" file="bottom_inside.obj" scale="0.9 0.9 0.9" />
-    <mesh name="flap_left" file="flap_left.obj" scale="0.9 0.9 0.9" />
-    <mesh name="flap_left_inside" file="flap_left_inside.obj" scale="0.9 0.9 0.9" />
-    <mesh name="flap_right" file="flap_right.obj" scale="0.9 0.9 0.9" />
-    <mesh name="flap_right_inside" file="flap_right_inside.obj" scale="0.9 0.9 0.9" />
+    <texture name="t_box_board" type="2d" file="box_board.png" />
+    <material name="m_box_board" texture="t_box_board" rgba="1 1 1 1" />
+    <texture name="t_paper_edge" type="2d" file="paper_edge.png" />
+    <material name="m_paper_edge" texture="t_paper_edge" rgba="1 1 1 1" />
+    <material name="m_crease" rgba=".085 .004 .012 1" />
     <mesh name="front" file="front.obj" scale="0.9 0.9 0.9" />
     <mesh name="front_inside" file="front_inside.obj" scale="0.9 0.9 0.9" />
+    <mesh name="back" file="back.obj" scale="0.9 0.9 0.9" />
+    <mesh name="back_inside" file="back_inside.obj" scale="0.9 0.9 0.9" />
+    <mesh name="back_edge" file="back_edge.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rear_lip" file="rear_lip.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rear_lip_inside" file="rear_lip_inside.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rear_lip_edge" file="rear_lip_edge.obj" scale="0.9 0.9 0.9" />
     <mesh name="left" file="left.obj" scale="0.9 0.9 0.9" />
     <mesh name="left_inside" file="left_inside.obj" scale="0.9 0.9 0.9" />
-    <mesh name="lid" file="lid.obj" scale="0.9 0.9 0.9" />
-    <mesh name="lid_inside" file="lid_inside.obj" scale="0.9 0.9 0.9" />
+    <mesh name="left_edge" file="left_edge.obj" scale="0.9 0.9 0.9" />
     <mesh name="right" file="right.obj" scale="0.9 0.9 0.9" />
     <mesh name="right_inside" file="right_inside.obj" scale="0.9 0.9 0.9" />
-    <mesh name="rope_left" file="rope_left.obj" scale="0.9 0.9 0.9" />
-    <mesh name="rope_right" file="rope_right.obj" scale="0.9 0.9 0.9" />
+    <mesh name="right_edge" file="right_edge.obj" scale="0.9 0.9 0.9" />
+    <mesh name="bottom" file="bottom.obj" scale="0.9 0.9 0.9" />
+    <mesh name="bottom_inside" file="bottom_inside.obj" scale="0.9 0.9 0.9" />
+    <mesh name="bottom_edge" file="bottom_edge.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid" file="lid.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_inside" file="lid_inside.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_edge" file="lid_edge.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_0" file="lid_contact_0.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_1" file="lid_contact_1.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_2" file="lid_contact_2.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_3" file="lid_contact_3.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_4" file="lid_contact_4.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_5" file="lid_contact_5.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_6" file="lid_contact_6.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_7" file="lid_contact_7.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_8" file="lid_contact_8.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_9" file="lid_contact_9.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_10" file="lid_contact_10.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_11" file="lid_contact_11.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_score" file="lid_score.obj" scale="0.9 0.9 0.9" />
     <mesh name="tuck_tab" file="tuck_tab.obj" scale="0.9 0.9 0.9" />
     <mesh name="tuck_tab_inside" file="tuck_tab_inside.obj" scale="0.9 0.9 0.9" />
+    <mesh name="tuck_tab_edge" file="tuck_tab_edge.obj" scale="0.9 0.9 0.9" />
+    <mesh name="tab_score" file="tab_score.obj" scale="0.9 0.9 0.9" />
+    <mesh name="flap_left" file="flap_left.obj" scale="0.9 0.9 0.9" />
+    <mesh name="flap_left_inside" file="flap_left_inside.obj" scale="0.9 0.9 0.9" />
+    <mesh name="flap_left_edge" file="flap_left_edge.obj" scale="0.9 0.9 0.9" />
+    <mesh name="flap_right" file="flap_right.obj" scale="0.9 0.9 0.9" />
+    <mesh name="flap_right_inside" file="flap_right_inside.obj" scale="0.9 0.9 0.9" />
+    <mesh name="flap_right_edge" file="flap_right_edge.obj" scale="0.9 0.9 0.9" />
+    <mesh name="cord_fittings" file="cord_fittings.obj" scale="0.9 0.9 0.9" />
+    <mesh name="cord_knots" file="cord_knots.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_l_00" file="rope_l_00.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_l_01" file="rope_l_01.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_l_02" file="rope_l_02.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_l_03" file="rope_l_03.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_l_04" file="rope_l_04.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_l_05" file="rope_l_05.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_l_06" file="rope_l_06.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_l_07" file="rope_l_07.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_l_08" file="rope_l_08.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_l_09" file="rope_l_09.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_r_00" file="rope_r_00.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_r_01" file="rope_r_01.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_r_02" file="rope_r_02.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_r_03" file="rope_r_03.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_r_04" file="rope_r_04.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_r_05" file="rope_r_05.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_r_06" file="rope_r_06.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_r_07" file="rope_r_07.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_r_08" file="rope_r_08.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_r_09" file="rope_r_09.obj" scale="0.9 0.9 0.9" />
     <mesh name="body" file="body.obj" scale="0.9 0.9 0.9" />
     <mesh name="belly" file="belly.obj" scale="0.9 0.9 0.9" />
     <mesh name="wings" file="wings.obj" scale="0.9 0.9 0.9" />
     <mesh name="feet" file="feet.obj" scale="0.9 0.9 0.9" />
     <mesh name="toe_seams" file="toe_seams.obj" scale="0.9 0.9 0.9" />
     <mesh name="beak" file="beak.obj" scale="0.9 0.9 0.9" />
-    <mesh name="eye_white" file="eye_white.obj" scale="0.9 0.9 0.9" />
-    <mesh name="eye_blue" file="eye_blue.obj" scale="0.9 0.9 0.9" />
-    <mesh name="eye_black" file="eye_black.obj" scale="0.9 0.9 0.9" />
-    <mesh name="eye_stitches" file="eye_stitches.obj" scale="0.9 0.9 0.9" />
+    <mesh name="eye_left" file="eye_left.obj" scale="0.9 0.9 0.9" />
+    <mesh name="eye_right" file="eye_right.obj" scale="0.9 0.9 0.9" />
     <mesh name="crest" file="crest.obj" scale="0.9 0.9 0.9" />
     <mesh name="tail" file="tail.obj" scale="0.9 0.9 0.9" />
     <mesh name="back_seam" file="back_seam.obj" scale="0.9 0.9 0.9" />
@@ -58,6 +106,11 @@
     <material name="m_fabric_white" texture="t_fabric_white" rgba="1 1 1 1" specular=".05" shininess=".1" />
     <texture name="t_belly" type="2d" file="belly.png" />
     <material name="m_belly" texture="t_belly" rgba="1 1 1 1" specular=".05" shininess=".1" />
+    <texture name="t_eye_left" type="2d" file="eye_left.png" />
+    <material name="m_eye_left" texture="t_eye_left" rgba="1 1 1 1" specular=".05" shininess=".1" />
+    <texture name="t_eye_right" type="2d" file="eye_right.png" />
+    <material name="m_eye_right" texture="t_eye_right" rgba="1 1 1 1" specular=".05" shininess=".1" />
+    <material name="m_fabric_pile" texture="t_fabric_red" rgba="1 1 1 1" specular="0" />
     <material name="m_eye_blue" rgba=".008 .35 .70 1" />
     <material name="m_eye_black" rgba=".001 .002 .003 1" />
     <material name="m_toe_thread" rgba=".20 .10 .025 1" />
@@ -67,48 +120,219 @@
   <worldbody>
     <body name="box" pos="0 0 0">
       <freejoint name="box_free" />
-      <inertial pos="0 0 0.12384" mass="0.076545" diaginertia="0.0007156000688 0.000779151555 0.0004365935438" />
-      <geom name="v_front" type="mesh" mesh="front" material="m_box_front" pos="0 0 0" contype="0" conaffinity="0" group="2" />
-      <geom name="v_front_inside" type="mesh" mesh="front_inside" material="m_paper_inner" pos="0 0 0" contype="0" conaffinity="0" group="2" />
-      <geom name="v_back" type="mesh" mesh="back" material="m_box_back" pos="0 0 0" contype="0" conaffinity="0" group="2" />
-      <geom name="v_back_inside" type="mesh" mesh="back_inside" material="m_paper_inner" pos="0 0 0" contype="0" conaffinity="0" group="2" />
-      <geom name="v_left" type="mesh" mesh="left" material="m_box_side" pos="0 0 0" contype="0" conaffinity="0" group="2" />
-      <geom name="v_left_inside" type="mesh" mesh="left_inside" material="m_paper_inner" pos="0 0 0" contype="0" conaffinity="0" group="2" />
-      <geom name="v_right" type="mesh" mesh="right" material="m_box_side" pos="0 0 0" contype="0" conaffinity="0" group="2" />
-      <geom name="v_right_inside" type="mesh" mesh="right_inside" material="m_paper_inner" pos="0 0 0" contype="0" conaffinity="0" group="2" />
-      <geom name="v_bottom" type="mesh" mesh="bottom" material="m_box_side" pos="0 0 0" contype="0" conaffinity="0" group="2" />
-      <geom name="v_bottom_inside" type="mesh" mesh="bottom_inside" material="m_paper_inner" pos="0 0 0" contype="0" conaffinity="0" group="2" />
-      <geom name="v_rope_left" type="mesh" mesh="rope_left" material="m_rope" pos="0 0 0" contype="0" conaffinity="0" group="2" />
-      <geom name="v_rope_right" type="mesh" mesh="rope_right" material="m_rope" pos="0 0 0" contype="0" conaffinity="0" group="2" />
-      <geom name="c_front_wall" type="box" pos="0 -0.084375 0.144" size="0.099 0.001125 0.144" group="3" rgba=".25 .8 .3 0" friction=".65 0.009 0.0009" condim="4" solref=".008 1" solimp=".9 .95 0.0009" margin="9e-05" />
-      <geom name="c_back_wall" type="box" pos="0 0.084375 0.144" size="0.099 0.001125 0.144" group="3" rgba=".25 .8 .3 0" friction=".65 0.009 0.0009" condim="4" solref=".008 1" solimp=".9 .95 0.0009" margin="9e-05" />
-      <geom name="c_left_wall" type="box" pos="-0.097875 0 0.144" size="0.001125 0.08325 0.144" group="3" rgba=".25 .8 .3 0" friction=".65 0.009 0.0009" condim="4" solref=".008 1" solimp=".9 .95 0.0009" margin="9e-05" />
-      <geom name="c_right_wall" type="box" pos="0.097875 0 0.144" size="0.001125 0.08325 0.144" group="3" rgba=".25 .8 .3 0" friction=".65 0.009 0.0009" condim="4" solref=".008 1" solimp=".9 .95 0.0009" margin="9e-05" />
-      <geom name="c_bottom" type="box" pos="0 0 0.001125" size="0.09675 0.08325 0.001125" group="3" rgba=".25 .8 .3 0" friction=".65 0.009 0.0009" condim="4" solref=".008 1" solimp=".9 .95 0.0009" margin="9e-05" />
-      <body name="lid" pos="0 -0.0855 0.291825">
-        <inertial pos="0 0.0855 0" mass="0.011664" diaginertia="2.85009842e-05 3.81850202e-05 6.652854197e-05" />
-        <joint name="lid_hinge" type="hinge" axis="1 0 0" range="0 125" limited="true" damping="0.0078732" frictionloss="0.00098415" armature="1.18098e-06" />
-        <geom name="v_lid" type="mesh" mesh="lid" material="m_box_top" pos="0 0 0" contype="0" conaffinity="0" group="2" />
-        <geom name="v_lid_inside" type="mesh" mesh="lid_inside" material="m_paper_inner" pos="0 0 0" contype="0" conaffinity="0" group="2" />
-        <geom name="v_tuck_tab" type="mesh" mesh="tuck_tab" material="m_box_side" pos="0 0 0" contype="0" conaffinity="0" group="2" />
-        <geom name="v_tuck_tab_inside" type="mesh" mesh="tuck_tab_inside" material="m_paper_inner" pos="0 0 0" contype="0" conaffinity="0" group="2" />
-        <geom name="c_lid_lid" type="box" pos="0 0.0855 0" size="0.099 0.0855 0.001125" group="3" rgba=".25 .8 .3 0" friction=".65 0.009 0.0009" condim="4" solref=".008 1" solimp=".9 .95 0.0009" margin="9e-05" />
-        <geom name="c_lid_tab" type="box" pos="0 0.17325 -0.0081" size="0.0324 0.001125 0.0081" group="3" rgba=".25 .8 .3 0" friction=".65 0.009 0.0009" condim="4" solref=".008 1" solimp=".9 .95 0.0009" margin="9e-05" />
+      <inertial pos="0 0 0.1233" mass="0.05832" diaginertia="0.0005432508 0.0006022998 0.0003365793" />
+      <geom name="v_front" type="mesh" mesh="front" material="m_box_front" contype="0" conaffinity="0" group="2" />
+      <geom name="v_front_inside" type="mesh" mesh="front_inside" material="m_paper_inner" contype="0" conaffinity="0" group="2" />
+      <geom name="v_back" type="mesh" mesh="back" material="m_box_back" contype="0" conaffinity="0" group="2" />
+      <geom name="v_back_inside" type="mesh" mesh="back_inside" material="m_paper_inner" contype="0" conaffinity="0" group="2" />
+      <geom name="v_back_edge" type="mesh" mesh="back_edge" material="m_paper_edge" contype="0" conaffinity="0" group="2" />
+      <geom name="c_back_wall" type="box" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0.08496 0.1359" size="0.099 0.00054 0.1359" />
+      <geom name="c_back_upper_l" type="box" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="-0.0657 0.08496 0.2799" size="0.0333 0.00054 0.0081" />
+      <geom name="c_back_upper_r" type="box" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0.0657 0.08496 0.2799" size="0.0333 0.00054 0.0081" />
+      <geom name="v_rear_lip" type="mesh" mesh="rear_lip" material="m_paper_inner" contype="0" conaffinity="0" group="2" />
+      <geom name="v_rear_lip_inside" type="mesh" mesh="rear_lip_inside" material="m_box_board" contype="0" conaffinity="0" group="2" />
+      <geom name="v_rear_lip_edge" type="mesh" mesh="rear_lip_edge" material="m_paper_edge" contype="0" conaffinity="0" group="2" />
+      <geom name="v_left" type="mesh" mesh="left" material="m_box_side" contype="0" conaffinity="0" group="2" />
+      <geom name="v_left_inside" type="mesh" mesh="left_inside" material="m_paper_inner" contype="0" conaffinity="0" group="2" />
+      <geom name="v_left_edge" type="mesh" mesh="left_edge" material="m_paper_edge" contype="0" conaffinity="0" group="2" />
+      <geom name="c_left_lower" type="box" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="-0.09846 0 0.1167975" size="0.00054 0.08442 0.1167975" />
+      <geom name="c_left_upper" type="box" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="-0.09846 0 0.2630025" size="0.00054 0.08442 0.0249975" />
+      <geom name="c_left_bridge_0" type="box" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="-0.09846 -0.0658125 0.2358" size="0.00054 0.0186075 0.002205" />
+      <geom name="c_left_bridge_1" type="box" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="-0.09846 0 0.2358" size="0.00054 0.042795 0.002205" />
+      <geom name="c_left_bridge_2" type="box" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="-0.09846 0.0658125 0.2358" size="0.00054 0.0186075 0.002205" />
+      <geom name="v_right" type="mesh" mesh="right" material="m_box_side" contype="0" conaffinity="0" group="2" />
+      <geom name="v_right_inside" type="mesh" mesh="right_inside" material="m_paper_inner" contype="0" conaffinity="0" group="2" />
+      <geom name="v_right_edge" type="mesh" mesh="right_edge" material="m_paper_edge" contype="0" conaffinity="0" group="2" />
+      <geom name="c_right_lower" type="box" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0.09846 0 0.1167975" size="0.00054 0.08442 0.1167975" />
+      <geom name="c_right_upper" type="box" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0.09846 0 0.2630025" size="0.00054 0.08442 0.0249975" />
+      <geom name="c_right_bridge_0" type="box" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0.09846 -0.0658125 0.2358" size="0.00054 0.0186075 0.002205" />
+      <geom name="c_right_bridge_1" type="box" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0.09846 0 0.2358" size="0.00054 0.042795 0.002205" />
+      <geom name="c_right_bridge_2" type="box" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0.09846 0.0658125 0.2358" size="0.00054 0.0186075 0.002205" />
+      <geom name="v_bottom" type="mesh" mesh="bottom" material="m_box_board" contype="0" conaffinity="0" group="2" />
+      <geom name="v_bottom_inside" type="mesh" mesh="bottom_inside" material="m_paper_inner" contype="0" conaffinity="0" group="2" />
+      <geom name="v_bottom_edge" type="mesh" mesh="bottom_edge" material="m_paper_edge" contype="0" conaffinity="0" group="2" />
+      <geom name="c_bottom" type="box" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0 0.00054" size="0.09792 0.08442 0.00054" />
+      <geom name="c_front_wall" type="box" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 -0.08496 0.144" size="0.099 0.00054 0.144" />
+      <body name="lid" pos="0 -0.0855 0.28926">
+        <inertial pos="0 0.0855 0" mass="0.008748" diaginertia="2.1375738e-05 2.8638765e-05 4.9896405e-05" />
+        <joint name="lid_hinge" type="hinge" axis="1 0 0" range="0 125" damping="0.0052488" frictionloss="0.00045927" armature="1.18098e-06" />
+        <geom name="v_lid" type="mesh" mesh="lid" material="m_box_top" contype="0" conaffinity="0" group="2" />
+        <geom name="v_lid_inside" type="mesh" mesh="lid_inside" material="m_paper_inner" contype="0" conaffinity="0" group="2" />
+        <geom name="v_lid_edge" type="mesh" mesh="lid_edge" material="m_paper_edge" contype="0" conaffinity="0" group="2" />
+        <geom name="c_lid_main" type="box" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0.080325 0" size="0.099 0.080325 0.00054" />
+        <geom name="c_lid_side_-1" type="box" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="-0.054675 0.165825 0" size="0.044325 0.005175 0.00054" />
+        <geom name="c_lid_side_1" type="box" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0.054675 0.165825 0" size="0.044325 0.005175 0.00054" />
+        <geom name="c_lid_arc_0" type="mesh" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" mesh="lid_contact_0" />
+        <geom name="c_lid_arc_1" type="mesh" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" mesh="lid_contact_1" />
+        <geom name="c_lid_arc_2" type="mesh" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" mesh="lid_contact_2" />
+        <geom name="c_lid_arc_3" type="mesh" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" mesh="lid_contact_3" />
+        <geom name="c_lid_arc_4" type="mesh" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" mesh="lid_contact_4" />
+        <geom name="c_lid_arc_5" type="mesh" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" mesh="lid_contact_5" />
+        <geom name="c_lid_arc_6" type="mesh" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" mesh="lid_contact_6" />
+        <geom name="c_lid_arc_7" type="mesh" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" mesh="lid_contact_7" />
+        <geom name="c_lid_arc_8" type="mesh" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" mesh="lid_contact_8" />
+        <geom name="c_lid_arc_9" type="mesh" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" mesh="lid_contact_9" />
+        <geom name="c_lid_arc_10" type="mesh" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" mesh="lid_contact_10" />
+        <geom name="c_lid_arc_11" type="mesh" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" mesh="lid_contact_11" />
+        <geom name="v_lid_score" type="mesh" mesh="lid_score" material="m_crease" contype="0" conaffinity="0" group="2" />
+        <body name="tuck_tab" pos="0 0.16947 -0.00027">
+          <inertial pos="0 0 -0.0108" mass="0.0011664" diaginertia="5.9049e-08 3.424842e-07 2.834352e-07" />
+          <joint name="tab_hinge" type="hinge" axis="1 0 0" range="-95 100" damping="5.2488e-05" frictionloss="3.2805e-06" armature="5.9049e-08" />
+          <geom name="v_tuck_tab" type="mesh" mesh="tuck_tab" material="m_box_board" contype="0" conaffinity="0" group="2" />
+          <geom name="v_tuck_tab_inside" type="mesh" mesh="tuck_tab_inside" material="m_paper_inner" contype="0" conaffinity="0" group="2" />
+          <geom name="v_tuck_tab_edge" type="mesh" mesh="tuck_tab_edge" material="m_paper_edge" contype="0" conaffinity="0" group="2" />
+          <geom name="c_lid_tab" type="mesh" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" mesh="tuck_tab" />
+          <geom name="v_tab_score" type="mesh" mesh="tab_score" material="m_crease" contype="0" conaffinity="0" group="2" />
+        </body>
       </body>
-      <body name="flap_left" pos="-0.09675 0 0.285975">
-        <inertial pos="0.03015 0 0" mass="0.004374" diaginertia="1.068225935e-05 1.34926965e-06 1.198369931e-05" />
-        <joint name="flap_l_hinge" type="hinge" axis="0 -1 0" range="0 110" limited="true" damping="0.0078732" frictionloss="0.00098415" armature="1.18098e-06" />
-        <geom name="v_flap_left" type="mesh" mesh="flap_left" material="m_box_top" pos="0 0 0" contype="0" conaffinity="0" group="2" />
-        <geom name="v_flap_left_inside" type="mesh" mesh="flap_left_inside" material="m_paper_inner" pos="0 0 0" contype="0" conaffinity="0" group="2" />
-        <geom name="c_flap_l_left_flap" type="box" pos="0.03015 0 0" size="0.03015 0.07425 0.001125" group="3" rgba=".25 .8 .3 0" friction=".65 0.009 0.0009" condim="4" solref=".008 1" solimp=".9 .95 0.0009" margin="9e-05" />
+      <body name="flap_left" pos="-0.09846 0 0.2871">
+        <inertial pos="0.03015 0 0" mass="0.0032805" diaginertia="7.67637e-06 1.062882e-06 8.739252e-06" />
+        <joint name="flap_l_hinge" type="hinge" axis="0 -1 0" range="0 110" damping="0.0032805" frictionloss="0.00026244" armature="5.9049e-07" />
+        <geom name="v_flap_left" type="mesh" mesh="flap_left" material="m_box_board" contype="0" conaffinity="0" group="2" />
+        <geom name="v_flap_left_inside" type="mesh" mesh="flap_left_inside" material="m_paper_inner" contype="0" conaffinity="0" group="2" />
+        <geom name="v_flap_left_edge" type="mesh" mesh="flap_left_edge" material="m_paper_edge" contype="0" conaffinity="0" group="2" />
+        <geom name="c_flap_left" type="mesh" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" mesh="flap_left" />
       </body>
-      <body name="flap_right" pos="0.09675 0 0.285975">
-        <inertial pos="-0.03015 0 0" mass="0.004374" diaginertia="1.068225935e-05 1.34926965e-06 1.198369931e-05" />
-        <joint name="flap_r_hinge" type="hinge" axis="0 1 0" range="0 110" limited="true" damping="0.0078732" frictionloss="0.00098415" armature="1.18098e-06" />
-        <geom name="v_flap_right" type="mesh" mesh="flap_right" material="m_box_top" pos="0 0 0" contype="0" conaffinity="0" group="2" />
-        <geom name="v_flap_right_inside" type="mesh" mesh="flap_right_inside" material="m_paper_inner" pos="0 0 0" contype="0" conaffinity="0" group="2" />
-        <geom name="c_flap_r_right_flap" type="box" pos="-0.03015 0 0" size="0.03015 0.07425 0.001125" group="3" rgba=".25 .8 .3 0" friction=".65 0.009 0.0009" condim="4" solref=".008 1" solimp=".9 .95 0.0009" margin="9e-05" />
+      <body name="flap_right" pos="0.09846 0 0.2871">
+        <inertial pos="-0.03015 0 0" mass="0.0032805" diaginertia="7.67637e-06 1.062882e-06 8.739252e-06" />
+        <joint name="flap_r_hinge" type="hinge" axis="0 1 0" range="0 110" damping="0.0032805" frictionloss="0.00026244" armature="5.9049e-07" />
+        <geom name="v_flap_right" type="mesh" mesh="flap_right" material="m_box_board" contype="0" conaffinity="0" group="2" />
+        <geom name="v_flap_right_inside" type="mesh" mesh="flap_right_inside" material="m_paper_inner" contype="0" conaffinity="0" group="2" />
+        <geom name="v_flap_right_edge" type="mesh" mesh="flap_right_edge" material="m_paper_edge" contype="0" conaffinity="0" group="2" />
+        <geom name="c_flap_right" type="mesh" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" mesh="flap_right" />
       </body>
+      <geom name="c_knot_-1_-0.05" type="sphere" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="-0.09576 -0.045 0.2358" size="0.00243" />
+      <geom name="c_knot_-1_0.05" type="sphere" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="-0.09576 0.045 0.2358" size="0.00243" />
+      <geom name="c_knot_1_-0.05" type="sphere" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0.09576 -0.045 0.2358" size="0.00243" />
+      <geom name="c_knot_1_0.05" type="sphere" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0.09576 0.045 0.2358" size="0.00243" />
+      <geom name="v_cord_fittings" type="mesh" mesh="cord_fittings" material="m_box_board" contype="0" conaffinity="0" group="2" />
+      <geom name="v_cord_knots" type="mesh" mesh="cord_knots" material="m_rope" contype="0" conaffinity="0" group="2" />
+      <body name="rope_l_00" pos="-0.10125 0.045 0.2358" quat="-0.140946478 -0.692917088 0.704587793 0.0596325602">
+        <inertial pos="0 0 0.008041831227" mass="0.0002187" diaginertia="4.842508213e-09 4.842508213e-09 2.55977415e-10" />
+        <joint name="rope_l_00_bend" type="ball" damping="5.2488e-06" stiffness="5.2488e-06" armature="2.95245e-08" limited="true" range="0 100" />
+        <geom name="v_rope_l_00" type="mesh" mesh="rope_l_00" material="m_rope" contype="0" conaffinity="0" group="2" />
+        <geom name="c_rope_l_00" type="capsule" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0 0.008041831227" size="0.001485 0.008041831227" />
+        <body name="rope_l_01" pos="-2.039426775e-19 -2.984837418e-22 0.01608366249" quat="0.993190449 0.00387728477 0.116436642 0.000454553323">
+          <inertial pos="0 0 0.008038467054" mass="0.0002187" diaginertia="4.838564555e-09 4.838564555e-09 2.55977415e-10" />
+          <joint name="rope_l_01_bend" type="ball" damping="5.2488e-06" stiffness="5.2488e-06" armature="2.95245e-08" limited="true" range="0 100" />
+          <geom name="v_rope_l_01" type="mesh" mesh="rope_l_01" material="m_rope" contype="0" conaffinity="0" group="2" />
+          <geom name="c_rope_l_01" type="capsule" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0 0.008038467054" size="0.001485 0.008038467054" />
+          <body name="rope_l_02" pos="-1.916748288e-19 3.929758101e-19 0.01607693409" quat="0.991081697 0.00457846792 0.133175554 0.000615226782">
+            <inertial pos="0 0 0.008029966365" mass="0.0002187" diaginertia="4.828606939e-09 4.828606939e-09 2.55977415e-10" />
+            <joint name="rope_l_02_bend" type="ball" damping="5.2488e-06" stiffness="5.2488e-06" armature="2.95245e-08" limited="true" range="0 100" />
+            <geom name="v_rope_l_02" type="mesh" mesh="rope_l_02" material="m_rope" contype="0" conaffinity="0" group="2" />
+            <geom name="c_rope_l_02" type="capsule" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0 0.008029966365" size="0.001485 0.008029966365" />
+            <body name="rope_l_03" pos="-1.112539473e-18 -3.991670181e-19 0.01605993273" quat="0.986538292 0.00588146829 0.163421716 0.000974275045">
+              <inertial pos="0 0 0.008013438378" mass="0.0002187" diaginertia="4.809276398e-09 4.809276398e-09 2.55977415e-10" />
+              <joint name="rope_l_03_bend" type="ball" damping="5.2488e-06" stiffness="5.2488e-06" armature="2.95245e-08" limited="true" range="0 100" />
+              <geom name="v_rope_l_03" type="mesh" mesh="rope_l_03" material="m_rope" contype="0" conaffinity="0" group="2" />
+              <geom name="c_rope_l_03" type="capsule" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0 0.008013438378" size="0.001485 0.008013438378" />
+              <body name="rope_l_04" pos="-5.457661632e-19 -5.859883566e-19 0.01602687672" quat="0.979431563 0.00778599439 0.201619998 0.00160277883">
+                <inertial pos="0 0 0.007993714104" mass="0.0002187" diaginertia="4.786259724e-09 4.786259724e-09 2.55977415e-10" />
+                <joint name="rope_l_04_bend" type="ball" damping="5.2488e-06" stiffness="5.2488e-06" armature="2.95245e-08" limited="true" range="0 100" />
+                <geom name="v_rope_l_04" type="mesh" mesh="rope_l_04" material="m_rope" contype="0" conaffinity="0" group="2" />
+                <geom name="c_rope_l_04" type="capsule" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0 0.007993714104" size="0.001485 0.007993714104" />
+                <body name="rope_l_05" pos="-5.538039021e-21 3.033001854e-20 0.01598742819" quat="0.9751092 0.00940346272 0.221515372 0.00213618284">
+                  <inertial pos="0 0 0.007993714104" mass="0.0002187" diaginertia="4.786259724e-09 4.786259724e-09 2.55977415e-10" />
+                  <joint name="rope_l_05_bend" type="ball" damping="5.2488e-06" stiffness="5.2488e-06" armature="2.95245e-08" limited="true" range="0 100" />
+                  <geom name="v_rope_l_05" type="mesh" mesh="rope_l_05" material="m_rope" contype="0" conaffinity="0" group="2" />
+                  <geom name="c_rope_l_05" type="capsule" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0 0.007993714104" size="0.001485 0.007993714104" />
+                  <site name="rope_l_grasp" pos="0 0 0.007993714104" size=".001" rgba="0 0 0 0" />
+                  <body name="rope_l_06" pos="-1.123568028e-20 -5.613114339e-20 0.01598742819" quat="0.979430965 0.00939712391 0.201551331 0.0019337788">
+                    <inertial pos="0 0 0.008013438378" mass="0.0002187" diaginertia="4.809276398e-09 4.809276398e-09 2.55977415e-10" />
+                    <joint name="rope_l_06_bend" type="ball" damping="5.2488e-06" stiffness="5.2488e-06" armature="2.95245e-08" limited="true" range="0 100" />
+                    <geom name="v_rope_l_06" type="mesh" mesh="rope_l_06" material="m_rope" contype="0" conaffinity="0" group="2" />
+                    <geom name="c_rope_l_06" type="capsule" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0 0.008013438378" size="0.001485 0.008013438378" />
+                    <body name="rope_l_07" pos="-1.989419535e-18 -3.226449249e-19 0.01602687672" quat="0.986537848 0.00816224546 0.163323687 0.00135127914">
+                      <inertial pos="0 0 0.008029966365" mass="0.0002187" diaginertia="4.828606939e-09 4.828606939e-09 2.55977415e-10" />
+                      <joint name="rope_l_07_bend" type="ball" damping="5.2488e-06" stiffness="5.2488e-06" armature="2.95245e-08" limited="true" range="0 100" />
+                      <geom name="v_rope_l_07" type="mesh" mesh="rope_l_07" material="m_rope" contype="0" conaffinity="0" group="2" />
+                      <geom name="c_rope_l_07" type="capsule" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0 0.008029966365" size="0.001485 0.008029966365" />
+                      <body name="rope_l_08" pos="3.393288396e-19 2.064380049e-19 0.01605993273" quat="0.991081448 0.00695894578 0.1330724 0.000934376909">
+                        <inertial pos="0 0 0.008038467054" mass="0.0002187" diaginertia="4.838564555e-09 4.838564555e-09 2.55977415e-10" />
+                        <joint name="rope_l_08_bend" type="ball" damping="5.2488e-06" stiffness="5.2488e-06" armature="2.95245e-08" limited="true" range="0 100" />
+                        <geom name="v_rope_l_08" type="mesh" mesh="rope_l_08" material="m_rope" contype="0" conaffinity="0" group="2" />
+                        <geom name="c_rope_l_08" type="capsule" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0 0.008038467054" size="0.001485 0.008038467054" />
+                        <body name="rope_l_09" pos="9.11956131e-20 -1.273244391e-18 0.01607693409" quat="0.993190281 0.00627989021 0.116331801 0.000735559896">
+                          <inertial pos="0 0 0.008041831227" mass="0.0002187" diaginertia="4.842508213e-09 4.842508213e-09 2.55977415e-10" />
+                          <joint name="rope_l_09_bend" type="ball" damping="5.2488e-06" stiffness="5.2488e-06" armature="2.95245e-08" limited="true" range="0 100" />
+                          <geom name="v_rope_l_09" type="mesh" mesh="rope_l_09" material="m_rope" contype="0" conaffinity="0" group="2" />
+                          <geom name="c_rope_l_09" type="capsule" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0 0.008041831227" size="0.001485 0.008041831227" />
+                          <site name="rope_l_end" pos="0 0 0.01608366249" size=".001" rgba="0 0 0 0" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <site name="rope_l_anchor" pos="-0.10125 -0.045 0.2358" size=".001" rgba="0 0 0 0" />
+      <body name="rope_r_00" pos="0.10125 0.045 0.2358" quat="-0.0596325602 0.704587793 -0.692917088 0.140946478">
+        <inertial pos="0 0 0.008041831227" mass="0.0002187" diaginertia="4.842508213e-09 4.842508213e-09 2.55977415e-10" />
+        <joint name="rope_r_00_bend" type="ball" damping="5.2488e-06" stiffness="5.2488e-06" armature="2.95245e-08" limited="true" range="0 100" />
+        <geom name="v_rope_r_00" type="mesh" mesh="rope_r_00" material="m_rope" contype="0" conaffinity="0" group="2" />
+        <geom name="c_rope_r_00" type="capsule" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0 0.008041831227" size="0.001485 0.008041831227" />
+        <body name="rope_r_01" pos="-2.039426775e-19 2.984837418e-22 0.01608366249" quat="0.993190449 -0.00387728477 0.116436642 -0.000454553323">
+          <inertial pos="0 0 0.008038467054" mass="0.0002187" diaginertia="4.838564555e-09 4.838564555e-09 2.55977415e-10" />
+          <joint name="rope_r_01_bend" type="ball" damping="5.2488e-06" stiffness="5.2488e-06" armature="2.95245e-08" limited="true" range="0 100" />
+          <geom name="v_rope_r_01" type="mesh" mesh="rope_r_01" material="m_rope" contype="0" conaffinity="0" group="2" />
+          <geom name="c_rope_r_01" type="capsule" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0 0.008038467054" size="0.001485 0.008038467054" />
+          <body name="rope_r_02" pos="-1.916748288e-19 -3.929758101e-19 0.01607693409" quat="0.991081697 -0.00457846792 0.133175554 -0.000615226782">
+            <inertial pos="0 0 0.008029966365" mass="0.0002187" diaginertia="4.828606939e-09 4.828606939e-09 2.55977415e-10" />
+            <joint name="rope_r_02_bend" type="ball" damping="5.2488e-06" stiffness="5.2488e-06" armature="2.95245e-08" limited="true" range="0 100" />
+            <geom name="v_rope_r_02" type="mesh" mesh="rope_r_02" material="m_rope" contype="0" conaffinity="0" group="2" />
+            <geom name="c_rope_r_02" type="capsule" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0 0.008029966365" size="0.001485 0.008029966365" />
+            <body name="rope_r_03" pos="-1.112539473e-18 3.991670181e-19 0.01605993273" quat="0.986538292 -0.00588146829 0.163421716 -0.000974275045">
+              <inertial pos="0 0 0.008013438378" mass="0.0002187" diaginertia="4.809276398e-09 4.809276398e-09 2.55977415e-10" />
+              <joint name="rope_r_03_bend" type="ball" damping="5.2488e-06" stiffness="5.2488e-06" armature="2.95245e-08" limited="true" range="0 100" />
+              <geom name="v_rope_r_03" type="mesh" mesh="rope_r_03" material="m_rope" contype="0" conaffinity="0" group="2" />
+              <geom name="c_rope_r_03" type="capsule" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0 0.008013438378" size="0.001485 0.008013438378" />
+              <body name="rope_r_04" pos="-5.457661632e-19 5.859883566e-19 0.01602687672" quat="0.979431563 -0.00778599439 0.201619998 -0.00160277883">
+                <inertial pos="0 0 0.007993714104" mass="0.0002187" diaginertia="4.786259724e-09 4.786259724e-09 2.55977415e-10" />
+                <joint name="rope_r_04_bend" type="ball" damping="5.2488e-06" stiffness="5.2488e-06" armature="2.95245e-08" limited="true" range="0 100" />
+                <geom name="v_rope_r_04" type="mesh" mesh="rope_r_04" material="m_rope" contype="0" conaffinity="0" group="2" />
+                <geom name="c_rope_r_04" type="capsule" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0 0.007993714104" size="0.001485 0.007993714104" />
+                <body name="rope_r_05" pos="-5.538039021e-21 -3.033001854e-20 0.01598742819" quat="0.9751092 -0.00940346272 0.221515372 -0.00213618284">
+                  <inertial pos="0 0 0.007993714104" mass="0.0002187" diaginertia="4.786259724e-09 4.786259724e-09 2.55977415e-10" />
+                  <joint name="rope_r_05_bend" type="ball" damping="5.2488e-06" stiffness="5.2488e-06" armature="2.95245e-08" limited="true" range="0 100" />
+                  <geom name="v_rope_r_05" type="mesh" mesh="rope_r_05" material="m_rope" contype="0" conaffinity="0" group="2" />
+                  <geom name="c_rope_r_05" type="capsule" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0 0.007993714104" size="0.001485 0.007993714104" />
+                  <site name="rope_r_grasp" pos="0 0 0.007993714104" size=".001" rgba="0 0 0 0" />
+                  <body name="rope_r_06" pos="-1.123568028e-20 5.613114339e-20 0.01598742819" quat="0.979430965 -0.00939712391 0.201551331 -0.0019337788">
+                    <inertial pos="0 0 0.008013438378" mass="0.0002187" diaginertia="4.809276398e-09 4.809276398e-09 2.55977415e-10" />
+                    <joint name="rope_r_06_bend" type="ball" damping="5.2488e-06" stiffness="5.2488e-06" armature="2.95245e-08" limited="true" range="0 100" />
+                    <geom name="v_rope_r_06" type="mesh" mesh="rope_r_06" material="m_rope" contype="0" conaffinity="0" group="2" />
+                    <geom name="c_rope_r_06" type="capsule" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0 0.008013438378" size="0.001485 0.008013438378" />
+                    <body name="rope_r_07" pos="-1.989419535e-18 3.226449249e-19 0.01602687672" quat="0.986537848 -0.00816224546 0.163323687 -0.00135127914">
+                      <inertial pos="0 0 0.008029966365" mass="0.0002187" diaginertia="4.828606939e-09 4.828606939e-09 2.55977415e-10" />
+                      <joint name="rope_r_07_bend" type="ball" damping="5.2488e-06" stiffness="5.2488e-06" armature="2.95245e-08" limited="true" range="0 100" />
+                      <geom name="v_rope_r_07" type="mesh" mesh="rope_r_07" material="m_rope" contype="0" conaffinity="0" group="2" />
+                      <geom name="c_rope_r_07" type="capsule" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0 0.008029966365" size="0.001485 0.008029966365" />
+                      <body name="rope_r_08" pos="3.393288396e-19 -2.064380049e-19 0.01605993273" quat="0.991081448 -0.00695894578 0.1330724 -0.000934376909">
+                        <inertial pos="0 0 0.008038467054" mass="0.0002187" diaginertia="4.838564555e-09 4.838564555e-09 2.55977415e-10" />
+                        <joint name="rope_r_08_bend" type="ball" damping="5.2488e-06" stiffness="5.2488e-06" armature="2.95245e-08" limited="true" range="0 100" />
+                        <geom name="v_rope_r_08" type="mesh" mesh="rope_r_08" material="m_rope" contype="0" conaffinity="0" group="2" />
+                        <geom name="c_rope_r_08" type="capsule" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0 0.008038467054" size="0.001485 0.008038467054" />
+                        <body name="rope_r_09" pos="9.11956131e-20 1.273244391e-18 0.01607693409" quat="0.993190281 -0.00627989021 0.116331801 -0.000735559896">
+                          <inertial pos="0 0 0.008041831227" mass="0.0002187" diaginertia="4.842508213e-09 4.842508213e-09 2.55977415e-10" />
+                          <joint name="rope_r_09_bend" type="ball" damping="5.2488e-06" stiffness="5.2488e-06" armature="2.95245e-08" limited="true" range="0 100" />
+                          <geom name="v_rope_r_09" type="mesh" mesh="rope_r_09" material="m_rope" contype="0" conaffinity="0" group="2" />
+                          <geom name="c_rope_r_09" type="capsule" group="3" rgba="0 0 0 0" friction=".72 0.0054 0.00072" condim="4" solref=".008 1" solimp=".95 .99 0.00054" margin="5.4e-05" pos="0 0 0.008041831227" size="0.001485 0.008041831227" />
+                          <site name="rope_r_end" pos="0 0 0.01608366249" size=".001" rgba="0 0 0 0" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <site name="rope_r_anchor" pos="0.10125 -0.045 0.2358" size=".001" rgba="0 0 0 0" />
       <geom name="v_window" type="box" pos="0 -0.08496 0.1845" size="0.0666 4.5e-05 0.0738" material="m_window" contype="0" conaffinity="0" group="2" />
     </body>
     </worldbody>
@@ -116,5 +340,10 @@
     <position name="lid_servo" joint="lid_hinge" kp="0.229635" kv="0.0229635" ctrlrange="0 2.18166" forcerange="-0.098415 0.098415" />
     <position name="left_flap_servo" joint="flap_l_hinge" kp="0.229635" kv="0.0229635" ctrlrange="0 1.91986" forcerange="-0.098415 0.098415" />
     <position name="right_flap_servo" joint="flap_r_hinge" kp="0.229635" kv="0.0229635" ctrlrange="0 1.91986" forcerange="-0.098415 0.098415" />
+    <position name="tab_servo" joint="tab_hinge" kp="0.019683" kv="0.00078732" ctrlrange="-1.658 1.745" forcerange="-0.0052488 0.0052488" />
   </actuator>
+  <equality>
+    <connect name="rope_l_tie" site1="rope_l_end" site2="rope_l_anchor" solref=".004 1" solimp=".999 .9999 .0001" />
+    <connect name="rope_r_tie" site1="rope_r_end" site2="rope_r_anchor" solref=".004 1" solimp=".999 .9999 .0001" />
+  </equality>
 </mujoco>

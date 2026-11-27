@@ -14,36 +14,84 @@
     <material name="m_paper_inner" texture="t_paper_inner" texrepeat="1 1" specular=".08" shininess=".15" />
     <texture name="t_rope" type="2d" file="rope.png" />
     <material name="m_rope" texture="t_rope" texrepeat="1 1" specular=".08" shininess=".15" />
-    <mesh name="back" file="back.obj" scale="0.9 0.9 0.9" />
-    <mesh name="back_inside" file="back_inside.obj" scale="0.9 0.9 0.9" />
-    <mesh name="bottom" file="bottom.obj" scale="0.9 0.9 0.9" />
-    <mesh name="bottom_inside" file="bottom_inside.obj" scale="0.9 0.9 0.9" />
-    <mesh name="flap_left" file="flap_left.obj" scale="0.9 0.9 0.9" />
-    <mesh name="flap_left_inside" file="flap_left_inside.obj" scale="0.9 0.9 0.9" />
-    <mesh name="flap_right" file="flap_right.obj" scale="0.9 0.9 0.9" />
-    <mesh name="flap_right_inside" file="flap_right_inside.obj" scale="0.9 0.9 0.9" />
+    <texture name="t_box_board" type="2d" file="box_board.png" />
+    <material name="m_box_board" texture="t_box_board" rgba="1 1 1 1" />
+    <texture name="t_paper_edge" type="2d" file="paper_edge.png" />
+    <material name="m_paper_edge" texture="t_paper_edge" rgba="1 1 1 1" />
+    <material name="m_crease" rgba=".085 .004 .012 1" />
     <mesh name="front" file="front.obj" scale="0.9 0.9 0.9" />
     <mesh name="front_inside" file="front_inside.obj" scale="0.9 0.9 0.9" />
+    <mesh name="back" file="back.obj" scale="0.9 0.9 0.9" />
+    <mesh name="back_inside" file="back_inside.obj" scale="0.9 0.9 0.9" />
+    <mesh name="back_edge" file="back_edge.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rear_lip" file="rear_lip.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rear_lip_inside" file="rear_lip_inside.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rear_lip_edge" file="rear_lip_edge.obj" scale="0.9 0.9 0.9" />
     <mesh name="left" file="left.obj" scale="0.9 0.9 0.9" />
     <mesh name="left_inside" file="left_inside.obj" scale="0.9 0.9 0.9" />
-    <mesh name="lid" file="lid.obj" scale="0.9 0.9 0.9" />
-    <mesh name="lid_inside" file="lid_inside.obj" scale="0.9 0.9 0.9" />
+    <mesh name="left_edge" file="left_edge.obj" scale="0.9 0.9 0.9" />
     <mesh name="right" file="right.obj" scale="0.9 0.9 0.9" />
     <mesh name="right_inside" file="right_inside.obj" scale="0.9 0.9 0.9" />
-    <mesh name="rope_left" file="rope_left.obj" scale="0.9 0.9 0.9" />
-    <mesh name="rope_right" file="rope_right.obj" scale="0.9 0.9 0.9" />
+    <mesh name="right_edge" file="right_edge.obj" scale="0.9 0.9 0.9" />
+    <mesh name="bottom" file="bottom.obj" scale="0.9 0.9 0.9" />
+    <mesh name="bottom_inside" file="bottom_inside.obj" scale="0.9 0.9 0.9" />
+    <mesh name="bottom_edge" file="bottom_edge.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid" file="lid.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_inside" file="lid_inside.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_edge" file="lid_edge.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_0" file="lid_contact_0.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_1" file="lid_contact_1.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_2" file="lid_contact_2.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_3" file="lid_contact_3.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_4" file="lid_contact_4.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_5" file="lid_contact_5.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_6" file="lid_contact_6.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_7" file="lid_contact_7.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_8" file="lid_contact_8.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_9" file="lid_contact_9.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_10" file="lid_contact_10.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_contact_11" file="lid_contact_11.obj" scale="0.9 0.9 0.9" />
+    <mesh name="lid_score" file="lid_score.obj" scale="0.9 0.9 0.9" />
     <mesh name="tuck_tab" file="tuck_tab.obj" scale="0.9 0.9 0.9" />
     <mesh name="tuck_tab_inside" file="tuck_tab_inside.obj" scale="0.9 0.9 0.9" />
+    <mesh name="tuck_tab_edge" file="tuck_tab_edge.obj" scale="0.9 0.9 0.9" />
+    <mesh name="tab_score" file="tab_score.obj" scale="0.9 0.9 0.9" />
+    <mesh name="flap_left" file="flap_left.obj" scale="0.9 0.9 0.9" />
+    <mesh name="flap_left_inside" file="flap_left_inside.obj" scale="0.9 0.9 0.9" />
+    <mesh name="flap_left_edge" file="flap_left_edge.obj" scale="0.9 0.9 0.9" />
+    <mesh name="flap_right" file="flap_right.obj" scale="0.9 0.9 0.9" />
+    <mesh name="flap_right_inside" file="flap_right_inside.obj" scale="0.9 0.9 0.9" />
+    <mesh name="flap_right_edge" file="flap_right_edge.obj" scale="0.9 0.9 0.9" />
+    <mesh name="cord_fittings" file="cord_fittings.obj" scale="0.9 0.9 0.9" />
+    <mesh name="cord_knots" file="cord_knots.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_l_00" file="rope_l_00.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_l_01" file="rope_l_01.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_l_02" file="rope_l_02.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_l_03" file="rope_l_03.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_l_04" file="rope_l_04.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_l_05" file="rope_l_05.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_l_06" file="rope_l_06.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_l_07" file="rope_l_07.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_l_08" file="rope_l_08.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_l_09" file="rope_l_09.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_r_00" file="rope_r_00.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_r_01" file="rope_r_01.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_r_02" file="rope_r_02.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_r_03" file="rope_r_03.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_r_04" file="rope_r_04.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_r_05" file="rope_r_05.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_r_06" file="rope_r_06.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_r_07" file="rope_r_07.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_r_08" file="rope_r_08.obj" scale="0.9 0.9 0.9" />
+    <mesh name="rope_r_09" file="rope_r_09.obj" scale="0.9 0.9 0.9" />
     <mesh name="body" file="body.obj" scale="0.9 0.9 0.9" />
     <mesh name="belly" file="belly.obj" scale="0.9 0.9 0.9" />
     <mesh name="wings" file="wings.obj" scale="0.9 0.9 0.9" />
     <mesh name="feet" file="feet.obj" scale="0.9 0.9 0.9" />
     <mesh name="toe_seams" file="toe_seams.obj" scale="0.9 0.9 0.9" />
     <mesh name="beak" file="beak.obj" scale="0.9 0.9 0.9" />
-    <mesh name="eye_white" file="eye_white.obj" scale="0.9 0.9 0.9" />
-    <mesh name="eye_blue" file="eye_blue.obj" scale="0.9 0.9 0.9" />
-    <mesh name="eye_black" file="eye_black.obj" scale="0.9 0.9 0.9" />
-    <mesh name="eye_stitches" file="eye_stitches.obj" scale="0.9 0.9 0.9" />
+    <mesh name="eye_left" file="eye_left.obj" scale="0.9 0.9 0.9" />
+    <mesh name="eye_right" file="eye_right.obj" scale="0.9 0.9 0.9" />
     <mesh name="crest" file="crest.obj" scale="0.9 0.9 0.9" />
     <mesh name="tail" file="tail.obj" scale="0.9 0.9 0.9" />
     <mesh name="back_seam" file="back_seam.obj" scale="0.9 0.9 0.9" />
@@ -58,6 +106,11 @@
     <material name="m_fabric_white" texture="t_fabric_white" rgba="1 1 1 1" specular=".05" shininess=".1" />
     <texture name="t_belly" type="2d" file="belly.png" />
     <material name="m_belly" texture="t_belly" rgba="1 1 1 1" specular=".05" shininess=".1" />
+    <texture name="t_eye_left" type="2d" file="eye_left.png" />
+    <material name="m_eye_left" texture="t_eye_left" rgba="1 1 1 1" specular=".05" shininess=".1" />
+    <texture name="t_eye_right" type="2d" file="eye_right.png" />
+    <material name="m_eye_right" texture="t_eye_right" rgba="1 1 1 1" specular=".05" shininess=".1" />
+    <material name="m_fabric_pile" texture="t_fabric_red" rgba="1 1 1 1" specular="0" />
     <material name="m_eye_blue" rgba=".008 .35 .70 1" />
     <material name="m_eye_black" rgba=".001 .002 .003 1" />
     <material name="m_toe_thread" rgba=".20 .10 .025 1" />
@@ -65,7 +118,7 @@
     <material name="m_window" rgba="1 1 1 .10" />
   </asset>
   <worldbody>
-    <body name="plush" pos="0 -0.0117 0.00297">
+    <body name="plush" pos="0 -0.0117 0.00162">
       <freejoint name="plush_free" />
       <inertial pos="0 -0.0036 0.099" mass="0.12393" diaginertia="0.0005019165 0.0005668704 0.0003838185" />
       <geom name="v_body" type="mesh" mesh="body" material="m_fabric_red" contype="0" conaffinity="0" group="2" />
@@ -74,14 +127,12 @@
       <geom name="v_feet" type="mesh" mesh="feet" material="m_fabric_gold" contype="0" conaffinity="0" group="2" />
       <geom name="v_toe_seams" type="mesh" mesh="toe_seams" material="m_toe_thread" contype="0" conaffinity="0" group="2" />
       <geom name="v_beak" type="mesh" mesh="beak" material="m_fabric_red" contype="0" conaffinity="0" group="2" />
-      <geom name="v_eye_white" type="mesh" mesh="eye_white" material="m_fabric_white" contype="0" conaffinity="0" group="2" />
-      <geom name="v_eye_blue" type="mesh" mesh="eye_blue" material="m_eye_blue" contype="0" conaffinity="0" group="2" />
-      <geom name="v_eye_black" type="mesh" mesh="eye_black" material="m_eye_black" contype="0" conaffinity="0" group="2" />
-      <geom name="v_eye_stitches" type="mesh" mesh="eye_stitches" material="m_fabric_white" contype="0" conaffinity="0" group="2" />
+      <geom name="v_eye_left" type="mesh" mesh="eye_left" material="m_eye_left" contype="0" conaffinity="0" group="2" />
+      <geom name="v_eye_right" type="mesh" mesh="eye_right" material="m_eye_right" contype="0" conaffinity="0" group="2" />
       <geom name="v_crest" type="mesh" mesh="crest" material="m_felt_orange" contype="0" conaffinity="0" group="2" />
       <geom name="v_tail" type="mesh" mesh="tail" material="m_felt_orange" contype="0" conaffinity="0" group="2" />
       <geom name="v_back_seam" type="mesh" mesh="back_seam" material="m_red_thread" contype="0" conaffinity="0" group="2" />
-      <geom name="v_fur" type="mesh" mesh="fur" material="m_fabric_red" contype="0" conaffinity="0" group="2" />
+      <geom name="v_fur" type="mesh" mesh="fur" material="m_fabric_pile" contype="0" conaffinity="0" group="2" />
       <geom name="c_core" type="ellipsoid" pos="0 -0.0018 0.1071" size="0.072 0.0495 0.0819" group="3" rgba="0 0 0 0" friction=".9 0.018 0.0018" condim="4" solref=".008 1" solimp=".95 .99 0.0009" margin="9e-05" />
       <geom name="c_wing_left" type="ellipsoid" pos="-0.0729 -0.0045 0.1116" size="0.0189 0.0198 0.0423" group="3" rgba="0 0 0 0" friction=".9 0.018 0.0018" condim="4" solref=".008 1" solimp=".95 .99 0.0009" margin="9e-05" />
       <geom name="c_wing_right" type="ellipsoid" pos="0.0729 -0.0045 0.1116" size="0.0189 0.0198 0.0423" group="3" rgba="0 0 0 0" friction=".9 0.018 0.0018" condim="4" solref=".008 1" solimp=".95 .99 0.0009" margin="9e-05" />
